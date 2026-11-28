@@ -45,3 +45,23 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
 - Commits now use the GitHub noreply address so they count on the contribution graph.
 - Next up: film the same player closer and add the clip to held-out.
+
+## 2026-11-28
+
+- No pipeline changes today; this entry tracks what is still open.
+- No entry on 2026-11-27; nothing changed that day.
+- p12_rally_front still has two false swings (116.2 s, 127.3 s).
+- p12_rally_front still has two forehands the pose cannot read (88.7 s, 101.2 s).
+- The four undetected backhands on p12_rally_front are still open.
+- The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
+- Open on p12_rally_front in total: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
+- Tune false swings stand at 15 after the up-and-down fix (PR #6).
+- The small-player problems have been in VALIDATION next steps since 2026-11-23.
+- README test and evaluation-set counts were last brought up to date on 2026-11-24 (PR #9).
+- Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Film the same player closer, using the filming tip above.
+  - Add the clip to held-out.
+  - Run the evaluation on it and compare with p12_rally_front.
+  - Log the result here and in VALIDATION.md.
