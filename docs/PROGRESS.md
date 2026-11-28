@@ -59,3 +59,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The small-player problems have been in VALIDATION next steps since 2026-11-23.
 - README test and evaluation-set counts were last brought up to date on 2026-11-24 (PR #9).
 - Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
