@@ -62,3 +62,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The closer clip of the same player is still the main thing blocking the small-player work.
 - Next up:
   - Film the same player closer, using the filming tip above.
+  - Add the clip to held-out.
