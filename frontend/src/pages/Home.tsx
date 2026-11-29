@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { api, cap, fmtDate } from '../api'
 import type { Config, Intake, Profile, SessionSummary } from '../api'
 
 const REGIONS = ['shoulder', 'elbow', 'wrist', 'lower_back', 'knee', 'ankle', 'other']
 const GOALS = ['serve', 'forehand', 'backhand', 'consistency', 'power', 'general']
+const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+const ICONS: Record<string, ReactNode> = {
+  tennis: <svg {...svg}><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8" /></svg>,
+  pickleball: <svg {...svg}><rect x="5" y="3" width="10" height="12" rx="5" /><path d="M10 15v6" /><circle cx="18.5" cy="18.5" r="2.5" /></svg>,
+  golf: <svg {...svg}><path d="M8 21V3l9 4-9 4" /><path d="M4 21h10" /></svg>,
+}
 const SPORTS = [
-  { id: 'tennis', name: 'Tennis', icon: '🎾', ready: true, blurb: 'Forehands, backhands and serves' },
-  { id: 'pickleball', name: 'Pickleball', icon: '🏓', ready: false, blurb: '' },
-  { id: 'golf', name: 'Golf', icon: '⛳', ready: false, blurb: '' },
+  { id: 'tennis', name: 'Tennis', ready: true, blurb: 'Forehands, backhands and serves' },
+  { id: 'pickleball', name: 'Pickleball', ready: false, blurb: '' },
+  { id: 'golf', name: 'Golf', ready: false, blurb: '' },
 ]
 const STATUS: Record<string, string> = {
   queued_prepare: 'Queued', preparing: 'Checking video', awaiting_player: 'Pick the player', queued_analyze: 'Queued', analyzing: 'Analysing', complete: 'Ready', failed: 'Needs attention',
@@ -87,12 +94,17 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <h1>See what your strokes are actually doing.</h1>
+        <span className="eyebrow">Stroke technique review</span>
+        <h1>See what your strokes <em>are actually doing.</em></h1>
         <p>Upload a clip of yourself hitting. You get your forehands, backhands and serves marked on the video, a few things worth working on, and a plain account of what the camera could and couldn't show.</p>
+        <div className="row cta">
+          <a className="btn primary" href="#new" onClick={(e) => { e.preventDefault(); document.getElementById('new')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>Upload a clip</a>
+          <a className="more" href="#/capture">Record with your camera</a>
+        </div>
         <div className="sports" role="group" aria-label="Sport">
           {SPORTS.map((s) => (
             <div key={s.id} className={`sport ${s.ready ? 'on' : 'soon'}`} aria-disabled={!s.ready}>
-              <span className="sport-icon" aria-hidden>{s.icon}</span>
+              <span className="sport-icon" aria-hidden>{ICONS[s.id]}</span>
               <span className="sport-text"><strong>{s.name}</strong><span className="muted small">{s.ready ? s.blurb : 'Coming soon'}</span></span>
               {!s.ready && <span className="tag hollow">Soon</span>}
             </div>
@@ -101,7 +113,7 @@ export default function Home() {
       </section>
 
       <div className="grid2">
-        <section className="card">
+        <section className="card" id="new" style={{ scrollMarginTop: 72 }}>
           <h2>New session</h2>
           <div
             className={`drop ${drag ? 'over' : ''} ${file ? 'has' : ''}`}
@@ -113,6 +125,9 @@ export default function Home() {
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && input.current?.click()}
           >
             <input ref={input} type="file" accept={cfg?.extensions.join(',') || 'video/*'} hidden onChange={(e) => choose(e.target.files?.[0])} />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              {file ? <><circle cx="12" cy="12" r="9" /><path d="M8 12.3l2.7 2.7L16 9.5" /></> : <><circle cx="12" cy="12" r="9" /><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5" /></>}
+            </svg>
             {file ? (
               <><strong>{file.name}</strong><span className="muted">{(file.size / 1048576).toFixed(1)} MB · click to change</span></>
             ) : (
@@ -208,7 +223,7 @@ export default function Home() {
           </div>
         </div>
         {sessions.length === 0 ? (
-          <p className="muted">Nothing here yet. Sessions you upload from this browser appear here.</p>
+          <p className="muted empty">Nothing here yet. Sessions you upload from this browser appear here.</p>
         ) : (
           <ul className="sessions">
             {sessions.map((s) => (

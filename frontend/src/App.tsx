@@ -36,10 +36,10 @@ export default function App() {
       <header className="top no-print">
         <a className="brand" href="#/"><span className="ball" aria-hidden />Swingwise</a>
         <nav>
-          <a href="#/">Sessions</a>
-          <a href="#/progress">Progress</a>
-          <a href="#/review">Review</a>
-          <a href="#/privacy">Your data</a>
+          {([['', 'Sessions'], ['progress', 'Progress'], ['review', 'Review'], ['privacy', 'Your data']] as const).map(([p, text]) => {
+            const on = p === '' ? ['', 's', 'compare', 'duo', 'capture'].includes(parts[0]) : parts[0] === p
+            return <a key={p} href={`#/${p}`} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>{text}</a>
+          })}
         </nav>
       </header>
       <main>{page}</main>
