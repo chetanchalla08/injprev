@@ -80,3 +80,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - On phones the session video stays in view while scrolling the findings.
 - The footer now sits at the bottom of short pages instead of mid-screen.
 - The restyle kept the existing class names; only the nav and the Home hero changed markup.
+- Not yet reviewed in dark mode or at phone width: Capture, Compare, Duo, Review and Privacy.
