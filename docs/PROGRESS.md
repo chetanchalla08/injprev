@@ -75,3 +75,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - "Sessions" now stays highlighted while a single session is open.
 - The Home hero uses icons instead of emoji.
 - Colour is now kept for meaning only: forehand, backhand, serve and status tags.
+- Dark mode was checked on Home, the progress view and a session page.
