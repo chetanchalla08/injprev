@@ -65,3 +65,6 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Add the clip to held-out.
   - Run the evaluation on it and compare with p12_rally_front.
   - Log the result here and in VALIDATION.md.
+
+## 2026-11-30
+
