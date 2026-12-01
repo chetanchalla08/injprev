@@ -68,3 +68,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 
 ## 2026-11-30
 
+- No pipeline changes today; this entry tracks the app changes and what is still open.
