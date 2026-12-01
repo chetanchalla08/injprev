@@ -76,3 +76,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The Home hero uses icons instead of emoji.
 - Colour is now kept for meaning only: forehand, backhand, serve and status tags.
 - Dark mode was checked on Home, the progress view and a session page.
+- Session pages no longer scroll sideways at phone width (375 px).
