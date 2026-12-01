@@ -78,3 +78,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Dark mode was checked on Home, the progress view and a session page.
 - Session pages no longer scroll sideways at phone width (375 px).
 - On phones the session video stays in view while scrolling the findings.
+- The footer now sits at the bottom of short pages instead of mid-screen.
