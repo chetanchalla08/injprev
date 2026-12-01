@@ -82,3 +82,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The restyle kept the existing class names; only the nav and the Home hero changed markup.
 - Not yet reviewed in dark mode or at phone width: Capture, Compare, Duo, Review and Privacy.
 - p12_rally_front still has two false swings (116.2 s, 127.3 s).
+- p12_rally_front still has two forehands the pose cannot read (88.7 s, 101.2 s).
