@@ -70,3 +70,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 
 - No pipeline changes today; this entry tracks the app changes and what is still open.
 - No entry on 2026-11-29; nothing changed that day.
+- The interface was restyled in a cleaner, Apple-like look (PR #13, merged 2026-11-28).
