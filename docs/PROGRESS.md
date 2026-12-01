@@ -93,3 +93,7 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Film the same player closer and add the clip to held-out.
   - Run the evaluation on it and compare with p12_rally_front.
   - Check the remaining pages in dark mode and at phone width.
+
+## 2026-12-01
+
+- No pipeline changes today; this entry tracks what is still open.
