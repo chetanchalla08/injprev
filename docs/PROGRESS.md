@@ -91,3 +91,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The closer clip of the same player is still the main thing blocking the small-player work.
 - Next up:
   - Film the same player closer and add the clip to held-out.
+  - Run the evaluation on it and compare with p12_rally_front.
