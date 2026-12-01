@@ -72,3 +72,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - No entry on 2026-11-29; nothing changed that day.
 - The interface was restyled in a cleaner, Apple-like look (PR #13, merged 2026-11-28).
 - The top bar is now translucent and stays at the top of the page, with the current page highlighted.
+- "Sessions" now stays highlighted while a single session is open.
