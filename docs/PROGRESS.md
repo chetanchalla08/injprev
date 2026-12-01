@@ -65,3 +65,31 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Add the clip to held-out.
   - Run the evaluation on it and compare with p12_rally_front.
   - Log the result here and in VALIDATION.md.
+
+## 2026-11-30
+
+- No pipeline changes today; this entry tracks the app changes and what is still open.
+- No entry on 2026-11-29; nothing changed that day.
+- The interface was restyled in a cleaner, Apple-like look (PR #13, merged 2026-11-28).
+- The top bar is now translucent and stays at the top of the page, with the current page highlighted.
+- "Sessions" now stays highlighted while a single session is open.
+- The Home hero uses icons instead of emoji.
+- Colour is now kept for meaning only: forehand, backhand, serve and status tags.
+- Dark mode was checked on Home, the progress view and a session page.
+- Session pages no longer scroll sideways at phone width (375 px).
+- On phones the session video stays in view while scrolling the findings.
+- The footer now sits at the bottom of short pages instead of mid-screen.
+- The restyle kept the existing class names; only the nav and the Home hero changed markup.
+- Not yet reviewed in dark mode or at phone width: Capture, Compare, Duo, Review and Privacy.
+- p12_rally_front still has two false swings (116.2 s, 127.3 s).
+- p12_rally_front still has two forehands the pose cannot read (88.7 s, 101.2 s).
+- The four undetected backhands on p12_rally_front are still open.
+- The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
+- Open on p12_rally_front in total: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
+- Tune false swings stand at 15 after the up-and-down fix (PR #6).
+- Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Film the same player closer and add the clip to held-out.
+  - Run the evaluation on it and compare with p12_rally_front.
+  - Check the remaining pages in dark mode and at phone width.
