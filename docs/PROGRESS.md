@@ -89,3 +89,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Tune false swings stand at 15 after the up-and-down fix (PR #6).
 - Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
 - The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
