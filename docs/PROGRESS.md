@@ -120,3 +120,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Run the evaluation on it and compare with p12_rally_front.
   - Log the result here and in VALIDATION.md.
   - Check Capture and Compare in dark mode and at phone width.
+  - Check Duo and Review in dark mode and at phone width.
