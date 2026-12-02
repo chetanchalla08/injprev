@@ -123,3 +123,29 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Check Duo and Review in dark mode and at phone width.
   - Check Privacy in dark mode and at phone width.
   - Log the page review results here.
+
+## 2026-12-02
+
+- No pipeline changes today; this entry tracks what is still open.
+- The 2026-12-01 entry was merged in PR #15.
+- No backend or frontend changes today.
+- No changes to the evaluation set today.
+- The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check.
+- The same five pages still need a check at phone width (375 px).
+- p12_rally_front still has two false swings (116.2 s, 127.3 s).
+- p12_rally_front still has two forehands the pose cannot read (88.7 s, 101.2 s).
+- The four undetected backhands on p12_rally_front are still open.
+- The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
+- Open on p12_rally_front in total: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
+- Tune false swings stand at 15 after the up-and-down fix (PR #6).
+- The small-player problems have been in VALIDATION next steps since 2026-11-23.
+- README test and evaluation-set counts were last brought up to date on 2026-11-24 (PR #9).
+- Commits have used the GitHub noreply address since 2026-11-25.
+- Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Film the same player closer, using the filming tip above.
+  - Add the clip to held-out and compare its evaluation with p12_rally_front.
+  - Log the result here and in VALIDATION.md.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
