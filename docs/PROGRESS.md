@@ -133,3 +133,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The restyle from PR #13 is unchanged since 2026-11-30.
 - Capture, Compare, Duo, Review and Privacy still need a dark mode check.
 - The same five pages still need a check at phone width (375 px).
+- p12_rally_front still has two false swings (116.2 s, 127.3 s).
