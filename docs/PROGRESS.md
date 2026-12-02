@@ -123,3 +123,7 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Check Duo and Review in dark mode and at phone width.
   - Check Privacy in dark mode and at phone width.
   - Log the page review results here.
+
+## 2026-12-02
+
+- No pipeline changes today; this entry tracks what is still open.
