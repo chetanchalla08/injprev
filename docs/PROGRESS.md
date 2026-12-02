@@ -139,3 +139,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
 - Open on p12_rally_front in total: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
 - Tune false swings stand at 15 after the up-and-down fix (PR #6).
+- The small-player problems have been in VALIDATION next steps since 2026-11-23.
