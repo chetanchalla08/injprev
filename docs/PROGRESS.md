@@ -154,3 +154,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 
 - No pipeline changes today; this entry tracks what is still open.
 - The 2026-12-02 entry was merged in PR #16.
+- No backend or frontend changes today.
