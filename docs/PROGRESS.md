@@ -169,3 +169,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - README test and evaluation-set counts were last brought up to date on 2026-11-24 (PR #9).
 - Commits have used the GitHub noreply address since 2026-11-25.
 - Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
