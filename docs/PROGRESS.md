@@ -182,3 +182,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The 2026-12-03 entry was merged in PR #17.
 - No backend or frontend changes today.
 - No changes to the evaluation set today.
+- The restyle from PR #13 is unchanged since 2026-11-30.
