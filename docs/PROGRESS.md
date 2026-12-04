@@ -196,3 +196,8 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Commits have used the GitHub noreply address since 2026-11-25.
 - Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
 - The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Film the same player closer, using the filming tip above.
+  - Add the clip to held-out and compare its evaluation with p12_rally_front.
+  - Log the result here and in VALIDATION.md.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
