@@ -1,4 +1,5 @@
 fastapi>=0.115
+opentelemetry-api<1.46  # 1.46.0 breaks fastapi 0.165 telemetry (get_logger signature)
 uvicorn[standard]>=0.30
 python-multipart>=0.0.9
 numpy>=2.0
