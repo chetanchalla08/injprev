@@ -211,3 +211,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - PR #19 pins opentelemetry-api<1.46; backend and frontend checks pass on it (219 backend tests pass locally).
 - No frontend changes today.
 - No changes to the evaluation set today.
+- The restyle from PR #13 is unchanged since 2026-11-30.
