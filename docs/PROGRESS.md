@@ -207,3 +207,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - No pipeline changes today; this entry tracks what is still open.
 - The 2026-12-04 entry was merged in PR #18.
 - No progress entries were logged on 2026-12-05 or 2026-12-06.
+- Backend CI broke after opentelemetry-api 1.46.0 changed get_logger(), which FastAPI 0.165.1's telemetry still calls the old way (22 failed tests, 9 errors).
