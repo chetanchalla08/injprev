@@ -210,3 +210,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Backend CI broke after opentelemetry-api 1.46.0 changed get_logger(), which FastAPI 0.165.1's telemetry still calls the old way (22 failed tests, 9 errors).
 - PR #19 pins opentelemetry-api<1.46; backend and frontend checks pass on it (219 backend tests pass locally).
 - No frontend changes today.
+- No changes to the evaluation set today.
