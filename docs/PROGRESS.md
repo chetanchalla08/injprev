@@ -219,3 +219,8 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The four undetected backhands on p12_rally_front are still open.
 - The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
 - The small-player problems have been in VALIDATION next steps since 2026-11-23 (14 days).
+- Next up:
+  - Merge PR #19 so main's backend CI is green again.
+  - Film the same player closer (at least a third of the frame height, 60 fps).
+  - Add the clip to held-out and compare its evaluation with p12_rally_front.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
