@@ -234,3 +234,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Main's last CI run, on the PR #18 merge (2026-12-04), failed; nothing has run on main since.
 - No backend changes today.
 - No frontend changes today.
+- No changes to the evaluation set today.
