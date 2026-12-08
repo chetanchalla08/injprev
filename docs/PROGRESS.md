@@ -228,3 +228,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 ## 2026-12-08
 
 - No pipeline changes today; this entry tracks what is still open.
+- The 2026-12-07 entry is in PR #20; its checks pass and it is not merged yet.
