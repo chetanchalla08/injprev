@@ -224,3 +224,35 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Film the same player closer (at least a third of the frame height, 60 fps).
   - Add the clip to held-out and compare its evaluation with p12_rally_front.
   - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-08
+
+- No pipeline changes today; this entry tracks what is still open.
+- The 2026-12-07 entry is in PR #20; its checks pass and it is not merged yet.
+- PR #19 (opentelemetry-api<1.46) is still open; its backend and frontend checks pass.
+- PR #19 changes one line, in backend/requirements.txt.
+- Main's last CI run, on the PR #18 merge (2026-12-04), failed; nothing has run on main since.
+- No backend changes today.
+- No frontend changes today.
+- No changes to the evaluation set today.
+- The README test count (219) still matches the backend suite.
+- The evaluation set is still 59 labelled clips, plus 4 unlabelled.
+- Tune: 46 labelled clips, 133 swings.
+- Held-out: 13 labelled clips, 45 swings.
+- The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check.
+- The same five pages still need a check at phone width (375 px).
+- p12_rally_front still has two false swings (116.2 s, 127.3 s).
+- p12_rally_front still has two forehands the pose cannot read (88.7 s, 101.2 s).
+- The four undetected backhands on p12_rally_front are still open.
+- The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
+- Open on p12_rally_front in total: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
+- Tune false swings stand at 15 after the up-and-down fix (PR #6).
+- The small-player problems have been in VALIDATION next steps since 2026-11-23 (15 days).
+- Commits have used the GitHub noreply address since 2026-11-25.
+- Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Merge PR #19, then PR #20, so main's backend CI is green again.
+  - Film the same player closer and compare its held-out evaluation with p12_rally_front.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
