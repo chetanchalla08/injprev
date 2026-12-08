@@ -251,3 +251,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The small-player problems have been in VALIDATION next steps since 2026-11-23 (15 days).
 - Commits have used the GitHub noreply address since 2026-11-25.
 - Filming reminder: the player should fill at least a third of the frame height, at 60 fps.
+- The closer clip of the same player is still the main thing blocking the small-player work.
