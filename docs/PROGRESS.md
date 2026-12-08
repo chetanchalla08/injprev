@@ -235,3 +235,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - No backend changes today.
 - No frontend changes today.
 - No changes to the evaluation set today.
+- The README test count (219) still matches the backend suite.
