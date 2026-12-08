@@ -237,3 +237,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - No changes to the evaluation set today.
 - The README test count (219) still matches the backend suite.
 - The evaluation set is still 59 labelled clips, plus 4 unlabelled.
+- Tune: 46 labelled clips, 133 swings.
