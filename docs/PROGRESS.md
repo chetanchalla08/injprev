@@ -224,3 +224,7 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Film the same player closer (at least a third of the frame height, 60 fps).
   - Add the clip to held-out and compare its evaluation with p12_rally_front.
   - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-08
+
+- No pipeline changes today; this entry tracks what is still open.
