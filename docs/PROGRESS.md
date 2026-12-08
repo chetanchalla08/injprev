@@ -201,3 +201,26 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Add the clip to held-out and compare its evaluation with p12_rally_front.
   - Log the result here and in VALIDATION.md.
   - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-07
+
+- No pipeline changes today; this entry tracks what is still open.
+- The 2026-12-04 entry was merged in PR #18.
+- No progress entries were logged on 2026-12-05 or 2026-12-06.
+- Backend CI broke after opentelemetry-api 1.46.0 changed get_logger(), which FastAPI 0.165.1's telemetry still calls the old way (22 failed tests, 9 errors).
+- PR #19 pins opentelemetry-api<1.46; backend and frontend checks pass on it (219 backend tests pass locally).
+- No frontend changes today.
+- No changes to the evaluation set today.
+- The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check.
+- The same five pages still need a check at phone width (375 px).
+- p12_rally_front still has two false swings (116.2 s, 127.3 s).
+- p12_rally_front still has two forehands the pose cannot read (88.7 s, 101.2 s).
+- The four undetected backhands on p12_rally_front are still open.
+- The two false serves on p12_rally_front (108.6 s and 119.8 s) are still open.
+- The small-player problems have been in VALIDATION next steps since 2026-11-23 (14 days).
+- Next up:
+  - Merge PR #19 so main's backend CI is green again.
+  - Film the same player closer (at least a third of the frame height, 60 fps).
+  - Add the clip to held-out and compare its evaluation with p12_rally_front.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
