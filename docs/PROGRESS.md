@@ -240,3 +240,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Tune: 46 labelled clips, 133 swings.
 - Held-out: 13 labelled clips, 45 swings.
 - The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check.
