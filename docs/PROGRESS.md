@@ -254,3 +254,5 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The closer clip of the same player is still the main thing blocking the small-player work.
 - Next up:
   - Merge PR #19, then PR #20, so main's backend CI is green again.
+  - Film the same player closer and compare its held-out evaluation with p12_rally_front.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
