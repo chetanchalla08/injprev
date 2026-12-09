@@ -261,3 +261,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 
 - No pipeline changes today; this entry tracks what is still open.
 - PRs #19, #20 and #21 were all merged on 2026-12-08.
+- Main now pins opentelemetry-api<1.46 in backend/requirements.txt.
