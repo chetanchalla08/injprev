@@ -269,3 +269,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - No changes to the evaluation set today.
 - The evaluation set is still 59 labelled clips (46 tune, 13 held-out), plus 4 unlabelled.
 - The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check and a phone width (375 px) check.
