@@ -273,3 +273,5 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Open on p12_rally_front: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
 - The small-player problems have been in VALIDATION next steps since 2026-11-23 (16 days).
 - The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Film the same player closer (at least a third of the frame height, 60 fps).
