@@ -266,3 +266,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The run on the #19 merge was cancelled when #20 merged four seconds later.
 - No backend changes today.
 - No frontend changes today.
+- No changes to the evaluation set today.
