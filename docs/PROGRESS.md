@@ -286,3 +286,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Main's last CI run, on the #21 merge, passed.
 - No backend changes today.
 - No frontend changes today.
+- No changes to the evaluation set today.
