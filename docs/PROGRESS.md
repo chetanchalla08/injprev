@@ -256,3 +256,46 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Merge PR #19, then PR #20, so main's backend CI is green again.
   - Film the same player closer and compare its held-out evaluation with p12_rally_front.
   - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-09
+
+- No pipeline changes today; this entry tracks what is still open.
+- PRs #19, #20 and #21 were all merged on 2026-12-08.
+- Main now pins opentelemetry-api<1.46 in backend/requirements.txt.
+- Main's backend CI is green again: the runs on the #20 and #21 merges passed.
+- The run on the #19 merge was cancelled when #20 merged four seconds later.
+- No backend changes today.
+- No frontend changes today.
+- No changes to the evaluation set today.
+- The evaluation set is still 59 labelled clips (46 tune, 13 held-out), plus 4 unlabelled.
+- The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check and a phone width (375 px) check.
+- Open on p12_rally_front: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
+- The small-player problems have been in VALIDATION next steps since 2026-11-23 (16 days).
+- The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Film the same player closer (at least a third of the frame height, 60 fps).
+  - Add the clip to held-out and compare its evaluation with p12_rally_front.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-12
+
+- No pipeline changes today; this entry tracks what is still open.
+- The 2026-12-09 entry is on branch daily-2026-12-09 and has not been pushed yet.
+- Nothing has merged into main since PR #21 (2026-12-08).
+- Main's last CI run, on the #21 merge, passed.
+- No backend changes today.
+- No frontend changes today.
+- No changes to the evaluation set today.
+- The README still lists 219 backend tests; no backend code has changed since.
+- The evaluation set is still 59 labelled clips (46 tune, 13 held-out), plus 4 unlabelled.
+- The restyle from PR #13 is unchanged since 2026-11-30.
+- Capture, Compare, Duo, Review and Privacy still need a dark mode check.
+- The same five pages still need a check at phone width (375 px).
+- Open on p12_rally_front: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
+- The small-player problems have been in VALIDATION next steps since 2026-11-23 (19 days).
+- The closer clip of the same player is still the main thing blocking the small-player work.
+- Next up:
+  - Push the 2026-12-09 and 2026-12-12 entries and merge them into main.
+  - Film the same player closer and compare its held-out evaluation with p12_rally_front.
+  - Check the five pages above in dark mode and at phone width, and log the results here.
