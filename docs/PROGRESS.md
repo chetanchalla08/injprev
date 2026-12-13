@@ -294,3 +294,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - The same five pages still need a check at phone width (375 px).
 - Open on p12_rally_front: 2 false swings, 2 unread forehands, 4 undetected backhands, 2 false serves.
 - The small-player problems have been in VALIDATION next steps since 2026-11-23 (19 days).
+- The closer clip of the same player is still the main thing blocking the small-player work.
