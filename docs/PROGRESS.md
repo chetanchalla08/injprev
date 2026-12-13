@@ -288,3 +288,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - No frontend changes today.
 - No changes to the evaluation set today.
 - The README still lists 219 backend tests; no backend code has changed since.
+- The evaluation set is still 59 labelled clips (46 tune, 13 held-out), plus 4 unlabelled.
