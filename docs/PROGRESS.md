@@ -281,3 +281,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 ## 2026-12-12
 
 - No pipeline changes today; this entry tracks what is still open.
+- The 2026-12-09 entry is on branch daily-2026-12-09 and has not been pushed yet.
