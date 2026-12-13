@@ -285,3 +285,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Nothing has merged into main since PR #21 (2026-12-08).
 - Main's last CI run, on the #21 merge, passed.
 - No backend changes today.
+- No frontend changes today.
