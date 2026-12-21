@@ -305,3 +305,6 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Capture, Compare, Duo, Review and Privacy were checked in light and dark mode at phone width (375 px), open since 2026-11-30.
 - None of them scrolls sideways; text on them, Home, Progress and a session page now meets 4.5:1 contrast in both modes.
 - The check used two synthetic demo sessions and a simulated camera, not a real phone.
+- Fixed in dark mode: white slider tracks, an invisible selected segment and dim checklist ticks.
+- Fixed in light mode: faint and muted text, and the forehand and backhand tags, were below 4.5:1.
+- Compare and Progress tables now scroll on phones instead of squeezing, and Compare keeps session titles in their own case.
