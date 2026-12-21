@@ -12,8 +12,8 @@ export default function Privacy() {
   }, [])
   const wipe = async () => {
     if (!confirm('Delete every session, video, report, note and profile stored for this browser? This cannot be undone.')) return
-    await api.removeAll()
-    setDone(true); setCount(0)
+    setError('')
+    try { await api.removeAll(); setDone(true); setCount(0) } catch (e) { setError((e as Error).message) }
   }
   return (
     <div className="narrow">
