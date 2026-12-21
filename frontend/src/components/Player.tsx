@@ -204,7 +204,7 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
         <span className="spacer" />
         {looping && <button className="btn ghost" onClick={stopLoop}>Stop looping clip</button>}
         <div className="seg small" role="group" aria-label="Playback speed">
-          {[0.25, 0.5, 1].map((r) => <button key={r} className={rate === r ? 'on' : ''} onClick={() => setRate(r)}>{r}×</button>)}
+          {[0.25, 0.5, 1].map((r) => <button key={r} className={rate === r ? 'on' : ''} aria-pressed={rate === r} onClick={() => setRate(r)}>{r}×</button>)}
         </div>
         <label className="check"><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Skeleton</label>
       </div>
