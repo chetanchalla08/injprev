@@ -76,7 +76,7 @@ export default function Duo({ a, b }: { a: string; b: string }) {
             <span className="spacer" />
             <div className="seg small" role="group" aria-label="Playback speed">{[0.1, 0.25, 0.5, 1].map((r) => <button key={r} className={rate === r ? 'on' : ''} aria-pressed={rate === r} onClick={() => setRate(r)}>{r}×</button>)}</div>
           </div>
-          <input type="range" min={lo} max={hi} step={0.01} value={u} aria-label="Position relative to the stroke timestamp" style={{ width: '100%' }} onChange={(e) => { setPlaying(false); const x = Number(e.target.value); setU(x); place(x) }} />
+          <input type="range" min={lo} max={hi} step={0.01} value={u} aria-label="Position relative to the stroke timestamp" aria-valuetext={`${u.toFixed(2)} seconds`} style={{ width: '100%' }} onChange={(e) => { setPlaying(false); const x = Number(e.target.value); setU(x); place(x) }} />
           <p className="muted small">0 is the stroke timestamp in both clips. Clips recorded at different frame rates will not step in exactly matching frames.</p>
         </div>
       </>}
