@@ -79,7 +79,7 @@ export default function Capture() {
     rec.current = r; r.start(1000); setSecs(0); setRecording(true)
   }
   const stop = () => { if (rec.current?.state === 'recording') rec.current.stop(); setRecording(false) }
-  const checks = [...(f?.checks || []), { key: 'steady', ok: steady, message: steady === null ? 'Checking steadiness…' : steady ? 'Camera is steady.' : 'The camera is moving. Put it on a tripod or prop it against the fence.' }]
+  const checks = [...(f?.checks || []), { key: 'steady', ok: steady, message: steady === null ? (live ? 'Checking steadiness…' : 'Steadiness is checked once the camera is on.') : steady ? 'Camera is steady.' : 'The camera is moving. Put it on a tripod or prop it against the fence.' }]
   const ready = !!f?.ready && steady === true
 
   return (
