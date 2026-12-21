@@ -28,7 +28,7 @@ export default function Capture() {
     let dead = false
     if (noCamera) return
     navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } }, audio: false })
-      .then((s) => { if (dead) return s.getTracks().forEach((t) => t.stop()); stream.current = s; setLive(true); if (video.current) { video.current.srcObject = s; video.current.play().catch(() => {}) } })
+      .then((s) => { if (dead) return s.getTracks().forEach((t) => t.stop()); stream.current = s; setLive(true); setError(''); if (video.current) { video.current.srcObject = s; video.current.play().catch(() => {}) } })
       .catch(() => setError('Camera access was refused or no camera was found. Allow the camera for this site, or record with your camera app and upload the file.'))
     return () => { dead = true; stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null }
   }, [facing, noCamera])
