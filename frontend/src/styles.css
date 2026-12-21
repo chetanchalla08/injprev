@@ -153,6 +153,9 @@ label.check input, .pick input { width: 18px; height: 18px; accent-color: var(--
 .ticks { padding-left: 0; list-style: none; display: grid; gap: 14px; margin: 0 0 22px; }
 .ticks li { padding-left: 30px; position: relative; font-size: .95rem; color: var(--muted); } .ticks li strong { color: var(--ink); font-weight: 600; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .25em; width: 18px; height: 18px; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.5' fill='none' stroke='%231a7f4e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+@media (prefers-color-scheme: dark) {
+  .ticks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.5' fill='none' stroke='%2330d158' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+}
 .prose ul { padding-left: 20px; } .prose h3 { margin-top: 1.4em; } .prose h3:first-child { margin-top: 0; }
 .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 
