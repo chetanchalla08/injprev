@@ -47,7 +47,7 @@ export default function Review() {
                   {ready && <button className="link" onClick={() => api.withdraw(so.id, me.code).then(load).catch((e) => setMsg((e as Error).message))}>withdraw</button>}</p>
               ))}
               <div className="row no-print">
-                <input className="inline grow" placeholder="Comment (required when requesting changes)" maxLength={2000} value={notes[it.id] || ''} onChange={(e) => setNotes({ ...notes, [it.id]: e.target.value })} />
+                <input className="inline grow" aria-label={`Comment on ${it.title}`} placeholder="Comment (required when requesting changes)" maxLength={2000} value={notes[it.id] || ''} onChange={(e) => setNotes({ ...notes, [it.id]: e.target.value })} />
                 <button className="btn" disabled={!ready} onClick={() => sign(it, 'approved')}>Approve as written</button>
                 <button className="btn ghost" disabled={!ready || !(notes[it.id] || '').trim()} onClick={() => sign(it, 'changes_requested')}>Request changes</button>
               </div>
