@@ -30,7 +30,7 @@ export default function Capture() {
     navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } }, audio: false })
       .then((s) => { if (dead) return s.getTracks().forEach((t) => t.stop()); stream.current = s; setLive(true); setError(''); if (video.current) { video.current.srcObject = s; video.current.play().catch(() => {}) } })
       .catch(() => setError('Camera access was refused or no camera was found. Allow the camera for this site, or record with your camera app and upload the file.'))
-    return () => { dead = true; stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null }
+    return () => { dead = true; if (rec.current) rec.current.onstop = null; stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null }
   }, [facing, noCamera])
 
   // framing guidance: steadiness is judged here from consecutive frames; the rest from a snapshot checked on the server (not stored)
