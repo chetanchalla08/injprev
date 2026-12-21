@@ -5,7 +5,7 @@
   --primary: #1d1d1f; --primary-ink: #ffffff; --link: #0066cc; --nav: rgba(250, 250, 252, .78);
   --green: #1a7f4e; --green-ink: #fff; --green-soft: #e4f3ea; --clay: #c2410c; --clay-soft: #fdece3;
   --blue: #0071e3; --blue-soft: #e8f1fc; --plum: #7a4bb0; --plum-soft: #f1eafa; --grey-soft: #f0f0f3;
-  --volt: #d4e157;
+  --volt: #d4e157; color-scheme: light dark;
   --radius: 20px; --radius-s: 12px;
   --shadow: 0 1px 1px rgba(0, 0, 0, .02), 0 4px 24px rgba(0, 0, 0, .05);
   --shadow-up: 0 2px 4px rgba(0, 0, 0, .04), 0 16px 40px rgba(0, 0, 0, .09);
