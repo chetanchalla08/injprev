@@ -308,3 +308,6 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Fixed in dark mode: white slider tracks, an invisible selected segment and dim checklist ticks.
 - Fixed in light mode: faint and muted text, and the forehand and backhand tags, were below 4.5:1.
 - Compare and Progress tables now scroll on phones instead of squeezing, and Compare keeps session titles in their own case.
+- Fixed: leaving Capture while recording uploaded the unfinished clip.
+- Fixed: the camera error stayed on screen after a camera opened, and steadiness was reported as being checked with no camera.
+- Your data and Progress now say so when loading or deleting fails.
