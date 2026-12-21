@@ -299,3 +299,9 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Push the 2026-12-09 and 2026-12-12 entries and merge them into main.
   - Film the same player closer and compare its held-out evaluation with p12_rally_front.
   - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-21
+
+- Capture, Compare, Duo, Review and Privacy were checked in light and dark mode at phone width (375 px), open since 2026-11-30.
+- None of them scrolls sideways; text on them, Home, Progress and a session page now meets 4.5:1 contrast in both modes.
+- The check used two synthetic demo sessions and a simulated camera, not a real phone.
