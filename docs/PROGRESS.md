@@ -311,3 +311,4 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Fixed: leaving Capture while recording uploaded the unfinished clip.
 - Fixed: the camera error stayed on screen after a camera opened, and steadiness was reported as being checked with no camera.
 - Your data and Progress now say so when loading or deleting fails.
+- Selected buttons, upload progress, the Duo slider and the Review comment boxes are now announced to screen readers.
