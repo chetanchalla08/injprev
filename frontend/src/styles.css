@@ -231,6 +231,7 @@ details[open] > *:not(summary) { animation: page .35s var(--ease) both; }
 table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
 thead th { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); border-bottom-color: var(--line); }
+.cmp thead th { text-transform: none; letter-spacing: 0; font-size: .8rem; }
 tbody th { font-weight: 600; } tbody tr { transition: background-color .15s; } tbody tr:hover { background: var(--fill-2); }
 .mini th { width: 34%; } .wide-t th { width: auto; } tr.active, tr.active:hover { background: var(--green-soft); } tr.detail td { background: var(--fill-2); } tr.grp th, tr.grp td { background: var(--fill-2); } th.sub { font-weight: 400; padding-left: 20px; }
 .add { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: .9rem; } .add .row { margin-top: 8px; }
