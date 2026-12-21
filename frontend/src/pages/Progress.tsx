@@ -9,8 +9,10 @@ export default function ProgressPage() {
   const [pid, setPid] = useState('')
   const [p, setP] = useState<Progress | null>(null)
   const [stroke, setStroke] = useState('serve')
+  const [error, setError] = useState('')
   useEffect(() => { api.profiles().then(setProfiles).catch(() => {}) }, [])
-  useEffect(() => { api.progress(pid || undefined).then(setP).catch(() => {}) }, [pid])
+  useEffect(() => { api.progress(pid || undefined).then((x) => { setP(x); setError('') }).catch((e) => setError((e as Error).message)) }, [pid])
+  if (error) return <div className="narrow"><div className="card"><h2>Can't load progress</h2><p>{error}</p><a className="btn" href="#/">Back</a></div></div>
   if (!p) return <div className="narrow"><p className="muted">Loading…</p></div>
   const rows = p.sessions.filter((s) => s.stroke_summary[stroke])
   return (
