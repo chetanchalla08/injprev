@@ -192,7 +192,7 @@ export default function Home() {
 
           {error && <p className="alert" role="alert">{error}</p>}
           {busy !== null ? (
-            <div className="progress" aria-label="Uploading"><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
+            <div className="progress" role="progressbar" aria-label="Uploading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(busy * 100)}><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
           ) : (
             <button className="btn primary wide" disabled={!file} onClick={submit}>Upload and analyse</button>
           )}
