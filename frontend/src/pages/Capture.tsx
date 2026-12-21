@@ -90,7 +90,7 @@ export default function Capture() {
         <div>
           <div className="stage"><video ref={video} muted playsInline />{recording && <span className="rec">● REC {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</span>}</div>
           <div className="controls">
-            {busy !== null ? <div className="progress grow" aria-label="Uploading"><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
+            {busy !== null ? <div className="progress grow" role="progressbar" aria-label="Uploading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(busy * 100)}><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
               : recording ? <button className="btn primary" onClick={stop}>Stop and analyse</button>
                 : <><button className="btn primary" disabled={!live && !f} onClick={start}>{ready ? 'Start recording' : 'Record anyway'}</button>
                   <button className="btn ghost" onClick={() => { setLive(false); setFacing(facing === 'user' ? 'environment' : 'user') }}>Switch camera</button></>}
