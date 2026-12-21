@@ -290,12 +290,12 @@ export function ReviewFindings({ s, onShow }: { s: Session; onShow: (a: number, 
               {f.occurrences.map((o) => {
                 const r = mine(f, o.stroke_id)
                 return <tr key={o.stroke_id}><td><button className="chip play" onClick={() => onShow(o.start, o.end, o.stroke_id)}>▶ {fmtTime(o.time ?? o.start)}</button></td><td className="muted">measured {o.value}</td>
-                  <td><div className="seg small">{(['correct', 'incorrect', 'unsure'] as const).map((v) => <button key={v} disabled={who.trim().length < 3} className={r?.verdict === v ? 'on' : ''} onClick={() => put(f, o.stroke_id, { verdict: v })}>{v === 'correct' ? 'Observation is true' : v === 'incorrect' ? 'Not true' : 'Unsure'}</button>)}</div></td></tr>
+                  <td><div className="seg small">{(['correct', 'incorrect', 'unsure'] as const).map((v) => <button key={v} disabled={who.trim().length < 3} className={r?.verdict === v ? 'on' : ''} aria-pressed={r?.verdict === v} onClick={() => put(f, o.stroke_id, { verdict: v })}>{v === 'correct' ? 'Observation is true' : v === 'incorrect' ? 'Not true' : 'Unsure'}</button>)}</div></td></tr>
               })}
             </tbody></table>
             <div className="row">
               <span className="small">Is the cue appropriate?</span>
-              <div className="seg small">{([[true, 'Yes'], [false, 'No']] as const).map(([v, t]) => <button key={t} disabled={who.trim().length < 3} className={whole?.cue_ok === v ? 'on' : ''} onClick={() => put(f, null, { cue_ok: v })}>{t}</button>)}</div>
+              <div className="seg small">{([[true, 'Yes'], [false, 'No']] as const).map(([v, t]) => <button key={t} disabled={who.trim().length < 3} className={whole?.cue_ok === v ? 'on' : ''} aria-pressed={whole?.cue_ok === v} onClick={() => put(f, null, { cue_ok: v })}>{t}</button>)}</div>
               <input className="inline grow" placeholder="Comment on the wording (saved when you leave the box)" maxLength={1000} defaultValue={whole?.comment || ''} key={whole?.id || f.id} onBlur={(e) => e.target.value !== (whole?.comment || '') && who.trim().length >= 3 && put(f, null, { comment: e.target.value })} />
             </div>
           </article>
