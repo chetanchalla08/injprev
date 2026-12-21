@@ -312,3 +312,7 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Fixed: the camera error stayed on screen after a camera opened, and steadiness was reported as being checked with no camera.
 - Your data and Progress now say so when loading or deleting fails.
 - Selected buttons, upload progress, the Duo slider and the Review comment boxes are now announced to screen readers.
+- No pipeline or evaluation set changes today; the open p12_rally_front problems are unchanged.
+- Next up:
+  - Try Capture on a real phone.
+  - Film the same player closer and compare its held-out evaluation with p12_rally_front.
