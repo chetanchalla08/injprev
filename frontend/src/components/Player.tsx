@@ -212,9 +212,9 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
         <div className="controls drawbar no-print">
           <span className="muted small">Draw on this frame:</span>
           <div className="seg small" role="group" aria-label="Drawing tool">
-            {(['line', 'angle', 'free'] as const).map((k) => <button key={k} className={tool === k ? 'on' : ''} onClick={() => { live.current.current = null; setTool(tool === k ? '' : k) }}>{k === 'free' ? 'Freehand' : k === 'line' ? 'Line' : 'Angle'}</button>)}
+            {(['line', 'angle', 'free'] as const).map((k) => <button key={k} className={tool === k ? 'on' : ''} aria-pressed={tool === k} onClick={() => { live.current.current = null; setTool(tool === k ? '' : k) }}>{k === 'free' ? 'Freehand' : k === 'line' ? 'Line' : 'Angle'}</button>)}
           </div>
-          {tool && <div className="seg small" role="group" aria-label="Colour">{Object.keys(COLORS).map((c) => <button key={c} className={color === c ? 'on' : ''} onClick={() => setColor(c)} aria-label={c}><i className="swatch" style={{ background: COLORS[c] }} /></button>)}</div>}
+          {tool && <div className="seg small" role="group" aria-label="Colour">{Object.keys(COLORS).map((c) => <button key={c} className={color === c ? 'on' : ''} aria-pressed={color === c} onClick={() => setColor(c)} aria-label={c}><i className="swatch" style={{ background: COLORS[c] }} /></button>)}</div>}
           {draft.length > 0 && <>
             <input className="inline" placeholder="Note (optional)" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
             <button className="btn" onClick={save}>Save drawing</button>
