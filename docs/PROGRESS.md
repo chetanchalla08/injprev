@@ -316,3 +316,14 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
 - Next up:
   - Try Capture on a real phone.
   - Film the same player closer and compare its held-out evaluation with p12_rally_front.
+
+## 2026-12-22
+
+- Home, the session page, the player and the coach and label tools were reviewed for silent failures and screen reader gaps; the 2026-12-21 review covered the other pages.
+- Failed deletes, profile changes, drawings, comments and share-link revokes now say so instead of doing nothing.
+- Fixed: one failed request stopped the processing page from updating until it was reloaded.
+- Fixed: choosing "Change player" could not be undone without reloading.
+- Fixed: marked label times were lost when saving failed, and the same motion-capture file could not be compared again with a new offset.
+- Checked in the browser with a synthetic demo session and forced request failures; the motion-capture and interrupted-touch fixes were not exercised.
+- No pipeline or evaluation set changes today.
+- Next up is unchanged: try Capture on a real phone, and film the same player closer.
