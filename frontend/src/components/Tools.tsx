@@ -159,7 +159,7 @@ export function LabelTool({ id, getTime, seek }: { id: string; getTime: () => nu
   const [d, setD] = useState<{ start: number | null; contact: number | null; end: number | null; type: string; contact_kind: string }>({ start: null, contact: null, end: null, type: 'forehand', contact_kind: 'contact' })
   const [msg, setMsg] = useState('')
   useEffect(() => { api.labels(id).then(setL).catch(err(setMsg)) }, [id])
-  if (!l) return <p className="muted">Loading…</p>
+  if (!l) return <p className={msg ? 'alert' : 'muted'}>{msg || 'Loading…'}</p>
   const set = (p: Partial<LabelSet>) => setL({ ...l, ...p })
   const ok = d.start !== null && d.contact !== null && d.end !== null && d.start <= d.contact && d.contact <= d.end
   const save = (next: LabelSet) => api.setLabels(id, next).then((x) => { setL(x); setMsg('Saved.') }).catch(err(setMsg))
@@ -208,7 +208,7 @@ export function AnnotateTool({ id, frame, pending, setPending, seekFrame }: { id
   const [csv, setCsv] = useState<Record<string, unknown> | null>(null)
   const [offset, setOffset] = useState(0)
   useEffect(() => { api.annotations(id).then(setA).catch(err(setMsg)) }, [id])
-  if (!a) return <p className="muted">Loading…</p>
+  if (!a) return <p className={msg ? 'alert' : 'muted'}>{msg || 'Loading…'}</p>
   const next = JOINTS.find((j) => !(j in pending))
   const saveFrame = () => {
     const f = frame()
