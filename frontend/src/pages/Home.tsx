@@ -245,7 +245,7 @@ export default function Home() {
             ))}
           </ul>
         )}
-        {cfg?.demo_enabled && <p className="muted small"><button className="link" onClick={() => api.demo().then(({ id }) => { window.location.hash = `#/s/${id}` })}>Create a demo session</button> using a synthetic stick figure (labelled as demo; not real analysis).</p>}
+        {cfg?.demo_enabled && <p className="muted small"><button className="link" onClick={() => api.demo().then(({ id }) => { window.location.hash = `#/s/${id}` }).catch((e) => setListError((e as Error).message))}>Create a demo session</button> using a synthetic stick figure (labelled as demo; not real analysis).</p>}
         {sessions.some((s) => s.status === 'complete') && <p className="muted small">Tick two finished sessions to compare their numbers or replay two strokes side by side; tick one to compare two strokes from the same session.</p>}
       </section>
 
