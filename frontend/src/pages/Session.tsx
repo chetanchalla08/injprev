@@ -95,6 +95,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
             ))}
           </div>
           <p className="muted small">If the player you want isn't outlined, they were too small or hidden in this frame; a closer clip will work better.</p>
+          {(s.report || s.error) && <button className="btn ghost" onClick={load}>Go back without changing</button>}
         </div>
       </div>
     )
