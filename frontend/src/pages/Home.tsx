@@ -127,7 +127,7 @@ export default function Home() {
             onDrop={(e) => { e.preventDefault(); setDrag(false); choose(e.dataTransfer.files[0]) }}
             onClick={() => input.current?.click()}
             role="button" tabIndex={0}
-            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && input.current?.click()}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current?.click() } }}
           >
             <input ref={input} type="file" accept={cfg?.extensions.join(',') || 'video/*'} hidden onClick={(e) => { e.currentTarget.value = '' }} onChange={(e) => choose(e.target.files?.[0])} />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
