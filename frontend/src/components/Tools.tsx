@@ -247,7 +247,7 @@ export function AnnotateTool({ id, frame, pending, setPending, seekFrame }: { id
       <p className="muted small">Upload a CSV with a <code>time_s</code> column and any of <code>knee_flexion_left</code>, <code>knee_flexion_right</code>, <code>elbow_angle_left</code>, <code>elbow_angle_right</code>, <code>trunk_lean</code> (degrees). The file is used for this comparison only and is not stored.</p>
       <div className="row">
         <label className="check">Time offset (s) <input className="inline" type="number" step="0.01" value={offset} onChange={(e) => setOffset(Number(e.target.value))} style={{ width: 90 }} /></label>
-        <input type="file" accept=".csv,text/csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) f.text().then((t) => api.mocap(id, t, offset)).then(setCsv).catch(err(setMsg)) }} />
+        <input type="file" accept=".csv,text/csv" onClick={(e) => { e.currentTarget.value = '' }} onChange={(e) => { const f = e.target.files?.[0]; if (f) f.text().then((t) => api.mocap(id, t, offset)).then(setCsv).catch(err(setMsg)) }} />
       </div>
       {mc && <table className="mini"><thead><tr><th>Angle</th><th>Method</th><th>n</th><th>Mean signed</th><th>Mean abs</th><th>RMSE</th></tr></thead>
         <tbody>{Object.entries(mc).flatMap(([k, v]) => Object.entries(v.methods).map(([m, e]) => <tr key={k + m}><th>{k.replace(/_/g, ' ')}</th><td>{m === 'image_plane' ? '2D image plane' : 'single-camera 3D estimate'}</td><td>{e.n}</td><td>{e.mean_signed_deg ?? '–'}</td><td>{e.mean_abs_deg ?? '–'}</td><td>{e.rmse_deg ?? '–'}</td></tr>))}</tbody></table>}
