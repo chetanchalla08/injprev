@@ -83,7 +83,7 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
       <ul className="plain">
         {shares.map((x) => (
           <li key={x.id} className="row"><span>Link created {fmtDate(x.created_at)}</span><span className="muted small">{x.revoked_at ? 'revoked' : x.active ? `expires ${fmtDate(x.expires_at)}` : 'expired'}</span><span className="spacer" />
-            {x.active && <button className="btn ghost" onClick={() => api.revokeShare(s.id, x.id).then(() => { loadShares(); if (fresh?.id === x.id) setFresh(null) })}>Revoke</button>}</li>
+            {x.active && <button className="btn ghost" onClick={() => api.revokeShare(s.id, x.id).then(() => { loadShares(); if (fresh?.id === x.id) setFresh(null) }).catch((e) => setError(`The link was not revoked and still works. ${(e as Error).message}`))}>Revoke</button>}</li>
         ))}
       </ul>
     </section>
