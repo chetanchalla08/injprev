@@ -129,7 +129,7 @@ export default function Home() {
             role="button" tabIndex={0}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && input.current?.click()}
           >
-            <input ref={input} type="file" accept={cfg?.extensions.join(',') || 'video/*'} hidden onChange={(e) => choose(e.target.files?.[0])} />
+            <input ref={input} type="file" accept={cfg?.extensions.join(',') || 'video/*'} hidden onClick={(e) => { e.currentTarget.value = '' }} onChange={(e) => choose(e.target.files?.[0])} />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               {file ? <><circle cx="12" cy="12" r="9" /><path d="M8 12.3l2.7 2.7L16 9.5" /></> : <><circle cx="12" cy="12" r="9" /><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5" /></>}
             </svg>
