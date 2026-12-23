@@ -186,7 +186,7 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
     <div className="player">
       <div className="stage">
         <video ref={video} src={`${base}/video`} playsInline muted preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={toggle} />
-        <canvas ref={canvas} aria-hidden={!interactive} className={interactive ? 'draw' : ''} onPointerDown={down} onPointerMove={move} onPointerUp={up} />
+        <canvas ref={canvas} aria-hidden={!interactive} className={interactive ? 'draw' : ''} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
       </div>
       <div className="timeline" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); stopLoop(); seek(((e.clientX - r.left) / r.width) * duration) }} role="slider" aria-label="Video position" aria-valuemin={0} aria-valuemax={duration} aria-valuenow={t} tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}>
