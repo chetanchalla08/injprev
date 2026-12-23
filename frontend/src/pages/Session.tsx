@@ -14,6 +14,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
   const [s, setS] = useState<Session | null>(null)
   const [cfg, setCfg] = useState<Config | null>(null)
   const [error, setError] = useState('')
+  const [loadError, setLoadError] = useState('')
   const [view, setView] = useState<View>('player')
   const [activeStroke, setActiveStroke] = useState<string | null>(null)
   const [comments, setComments] = useState<Comment[]>([])
@@ -24,23 +25,23 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
   const shared = !!shareToken
   const base = shared ? `/api/shared/${shareToken}` : `/api/sessions/${id}`
 
-  const load = useCallback(() => (shared ? api.shared(shareToken!) : api.get(id!)).then((x) => { setS(x); if (shared) { setComments(x.comments || []); setDrawings(x.drawings || []) } }).catch((e) => setError((e as Error).message)), [id, shared, shareToken])
+  const load = useCallback(() => (shared ? api.shared(shareToken!) : api.get(id!)).then((x) => { setS(x); setLoadError(''); if (shared) { setComments(x.comments || []); setDrawings(x.drawings || []) } }).catch((e) => setLoadError((e as Error).message)), [id, shared, shareToken])
   const loadNotes = useCallback(() => { if (!shared && id) { api.comments(id).then(setComments).catch(() => {}); api.drawings(id).then(setDrawings).catch(() => {}) } }, [id, shared])
   useEffect(() => { load(); loadNotes(); if (!shared) api.config().then(setCfg).catch(() => {}) }, [load, loadNotes, shared])
   useEffect(() => {
     if (!s || !ACTIVE.has(s.status)) return
-    const t = setTimeout(load, 1000)
-    return () => clearTimeout(t)
+    const t = setInterval(load, 1000) // an interval, so one failed request does not end the polling
+    return () => clearInterval(t)
   }, [s, load])
 
   const remove = async () => {
     if (!s || !confirm('Delete this session? The video, landmark data, report, comments, drawings, labels and share links will be removed.')) return
-    await api.remove(s.id)
+    try { await api.remove(s.id) } catch (e) { return setError(`The session was not deleted. ${(e as Error).message}`) }
     window.location.hash = '#/'
   }
   const act = (p: Promise<unknown>) => p.then(load).catch((e) => setError((e as Error).message))
 
-  if (error && !s) return <div className="narrow"><div className="card"><h2>{shared ? 'Link not available' : 'Session not available'}</h2><p>{error}</p><p className="muted">{shared ? 'Ask the person who sent it for a new link.' : 'It may have been deleted, expired, or been created in a different browser.'}</p>{!shared && <a className="btn" href="#/">Back to sessions</a>}</div></div>
+  if (loadError && !s) return <div className="narrow"><div className="card"><h2>{shared ? 'Link not available' : 'Session not available'}</h2><p>{loadError}</p><p className="muted">{shared ? 'Ask the person who sent it for a new link.' : 'It may have been deleted, expired, or been created in a different browser.'}</p>{!shared && <a className="btn" href="#/">Back to sessions</a>}</div></div>
   if (!s) return <div className="narrow"><p className="muted">Loading…</p></div>
 
   if (ACTIVE.has(s.status)) {
@@ -50,8 +51,10 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
         <div className="card center">
           <h2>{phase === 1 ? 'Checking your video' : 'Analysing your strokes'}</h2>
           <p className="muted">Step {phase} of 2 · {s.stage || 'Queued'}</p>
-          <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(s.progress * 100)}><div style={{ width: `${Math.max(3, Math.round(s.progress * 100))}%` }} /></div>
+          <div className="progress" role="progressbar" aria-label={phase === 1 ? 'Checking your video' : 'Analysing your strokes'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(s.progress * 100)}><div style={{ width: `${Math.max(3, Math.round(s.progress * 100))}%` }} /></div>
           <p className="muted small">Pose estimation runs on every frame, so a one-minute clip can take a couple of minutes. You can leave this page; the session will be in your list.</p>
+          {error && <p className="alert" role="alert">{error}</p>}
+          {loadError && <p className="alert" role="alert">Progress could not be checked. Trying again…</p>}
           <button className="link" onClick={remove}>Cancel and delete</button>
         </div>
       </div>
@@ -92,6 +95,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
             ))}
           </div>
           <p className="muted small">If the player you want isn't outlined, they were too small or hidden in this frame; a closer clip will work better.</p>
+          {(s.report || s.error) && <button className="btn ghost" onClick={load}>Go back without changing</button>}
         </div>
       </div>
     )
@@ -131,7 +135,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
               <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => { setView(v); setPending({}) }}>{label}</button>
             ))}
           </div>
-          {error && <p className="alert">{error}</p>}
+          {(error || loadError) && <p className="alert">{error || loadError}</p>}
           {!shared && r.tracking_events && <ConfirmPlayer segments={r.tracking_events.segments} onShow={showSeg} onDecide={(seg, d) => api.decideSegment(s.id, seg, d).then(setS).catch((e) => setError((e as Error).message))} />}
           {view === 'label' && <LabelTool id={s.id} getTime={() => player.current?.time() ?? 0} seek={(t) => player.current?.seek(t)} />}
           {view === 'annotate' && <AnnotateTool id={s.id} frame={() => player.current?.frame() ?? 0} pending={pending} setPending={setPending} seekFrame={(f) => player.current?.seek(f / r.meta.fps)} />}

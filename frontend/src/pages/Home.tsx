@@ -40,20 +40,23 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
 export default function Home() {
   const [cfg, setCfg] = useState<Config | null>(null)
   const [sessions, setSessions] = useState<SessionSummary[]>([])
+  const [listState, setListState] = useState<'loading' | 'ok' | 'failed'>('loading')
   const [file, setFile] = useState<File | null>(null)
   const [intake, setIntake] = useState<Intake>(EMPTY)
   const [more, setMore] = useState(false)
   const [busy, setBusy] = useState<number | null>(null)
   const [error, setError] = useState('')
+  const [listError, setListError] = useState('')
   const [picked, setPicked] = useState<string[]>([])
   const [drag, setDrag] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [profile, setProfile] = useState('')
+  const [profileError, setProfileError] = useState('')
   const [newName, setNewName] = useState('')
   const loadProfiles = () => api.profiles().then(setProfiles).catch(() => {})
 
-  const refresh = () => api.list().then(setSessions).catch(() => {})
+  const refresh = () => api.list().then((x) => { setSessions(x); setListState('ok') }).catch(() => setListState('failed'))
   useEffect(() => {
     api.config().then(setCfg).catch(() => setError('Cannot reach the server. Is the backend running?'))
     refresh(); loadProfiles()
@@ -66,7 +69,8 @@ export default function Home() {
 
   const choose = (f: File | undefined) => {
     setError('')
-    if (!f || !cfg) return
+    if (!f) return
+    if (!cfg) return setError('Cannot reach the server, so the video cannot be checked. Reload the page and try again.')
     const ext = '.' + (f.name.split('.').pop() || '').toLowerCase()
     if (!cfg.extensions.includes(ext)) return setError(`That file type isn't supported. Use ${cfg.extensions.join(', ')}.`)
     if (f.size > cfg.max_upload_mb * 1024 * 1024) return setError(`That file is ${(f.size / 1048576).toFixed(0)} MB; the limit is ${cfg.max_upload_mb} MB. Trim the clip and try again.`)
@@ -86,7 +90,8 @@ export default function Home() {
 
   const remove = async (s: SessionSummary) => {
     if (!confirm(`Delete "${s.title}"? The video, landmark data, report, comments, drawings, labels and share links will be removed.`)) return
-    await api.remove(s.id)
+    setListError('')
+    try { await api.remove(s.id) } catch (e) { return setListError(`"${s.title}" was not deleted. ${(e as Error).message}`) }
     setPicked((p) => p.filter((x) => x !== s.id))
     refresh()
   }
@@ -122,9 +127,9 @@ export default function Home() {
             onDrop={(e) => { e.preventDefault(); setDrag(false); choose(e.dataTransfer.files[0]) }}
             onClick={() => input.current?.click()}
             role="button" tabIndex={0}
-            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && input.current?.click()}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current?.click() } }}
           >
-            <input ref={input} type="file" accept={cfg?.extensions.join(',') || 'video/*'} hidden onChange={(e) => choose(e.target.files?.[0])} />
+            <input ref={input} type="file" accept={cfg?.extensions.join(',') || 'video/*'} hidden onClick={(e) => { e.currentTarget.value = '' }} onChange={(e) => choose(e.target.files?.[0])} />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               {file ? <><circle cx="12" cy="12" r="9" /><path d="M8 12.3l2.7 2.7L16 9.5" /></> : <><circle cx="12" cy="12" r="9" /><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5" /></>}
             </svg>
@@ -192,7 +197,7 @@ export default function Home() {
 
           {error && <p className="alert" role="alert">{error}</p>}
           {busy !== null ? (
-            <div className="progress" aria-label="Uploading"><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
+            <div className="progress" role="progressbar" aria-label="Uploading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(busy * 100)}><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
           ) : (
             <button className="btn primary wide" disabled={!file} onClick={submit}>Upload and analyse</button>
           )}
@@ -222,8 +227,9 @@ export default function Home() {
             {picked.length >= 1 && <a className="btn" href={`#/duo/${picked[0]}/${picked[1] || picked[0]}`}>Strokes side by side</a>}
           </div>
         </div>
+        {listError && <p className="alert" role="alert">{listError}</p>}
         {sessions.length === 0 ? (
-          <p className="muted empty">Nothing here yet. Sessions you upload from this browser appear here.</p>
+          <p className="muted empty">{listState === 'ok' ? 'Nothing here yet. Sessions you upload from this browser appear here.' : listState === 'loading' ? 'Loading…' : 'Your sessions could not be loaded. Trying again…'}</p>
         ) : (
           <ul className="sessions">
             {sessions.map((s) => (
@@ -242,7 +248,7 @@ export default function Home() {
             ))}
           </ul>
         )}
-        {cfg?.demo_enabled && <p className="muted small"><button className="link" onClick={() => api.demo().then(({ id }) => { window.location.hash = `#/s/${id}` })}>Create a demo session</button> using a synthetic stick figure (labelled as demo; not real analysis).</p>}
+        {cfg?.demo_enabled && <p className="muted small"><button className="link" onClick={() => api.demo().then(({ id }) => { window.location.hash = `#/s/${id}` }).catch((e) => setListError((e as Error).message))}>Create a demo session</button> using a synthetic stick figure (labelled as demo; not real analysis).</p>}
         {sessions.some((s) => s.status === 'complete') && <p className="muted small">Tick two finished sessions to compare their numbers or replay two strokes side by side; tick one to compare two strokes from the same session.</p>}
       </section>
 
@@ -252,12 +258,13 @@ export default function Home() {
         <ul className="sessions">
           {profiles.map((p) => (
             <li key={p.id}><span className="s-main"><strong>{p.name}</strong><span className="muted">{cap(p.handedness)}-handed · {cap(p.backhand_style)} backhand · {p.sessions} session{p.sessions === 1 ? '' : 's'}</span></span>
-              <button className="icon" aria-label={`Delete profile ${p.name}`} title="Delete profile (its sessions are kept)" onClick={() => confirm(`Delete the profile "${p.name}"? Its sessions are kept, unassigned.`) && api.delProfile(p.id).then(() => { loadProfiles(); refresh() })}>✕</button></li>
+              <button className="icon" aria-label={`Delete profile ${p.name}`} title="Delete profile (its sessions are kept)" onClick={() => confirm(`Delete the profile "${p.name}"? Its sessions are kept, unassigned.`) && api.delProfile(p.id).then(() => { setProfileError(''); loadProfiles(); refresh() }).catch((e) => setProfileError((e as Error).message))}>✕</button></li>
           ))}
         </ul>
+        {profileError && <p className="alert" role="alert">{profileError}</p>}
         <div className="row">
           <input className="inline" placeholder="Player name" maxLength={60} value={newName} onChange={(e) => setNewName(e.target.value)} />
-          <button className="btn" disabled={!newName.trim()} onClick={() => api.addProfile({ name: newName, handedness: intake.handedness, backhand_style: intake.backhand_style, skill_level: intake.skill_level }).then(() => { setNewName(''); loadProfiles() })}>Add profile</button>
+          <button className="btn" disabled={!newName.trim()} onClick={() => api.addProfile({ name: newName, handedness: intake.handedness, backhand_style: intake.backhand_style, skill_level: intake.skill_level }).then(() => { setProfileError(''); setNewName(''); loadProfiles() }).catch((e) => setProfileError((e as Error).message))}>Add profile</button>
           <span className="muted small">Uses the hand, level and backhand chosen above.</span>
         </div>
       </section>

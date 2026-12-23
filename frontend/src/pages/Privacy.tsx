@@ -6,11 +6,14 @@ export default function Privacy() {
   const [cfg, setCfg] = useState<Config | null>(null)
   const [count, setCount] = useState<number | null>(null)
   const [done, setDone] = useState(false)
-  useEffect(() => { api.config().then(setCfg); api.list().then((l) => setCount(l.length)) }, [])
+  const [error, setError] = useState('')
+  useEffect(() => {
+    Promise.all([api.config().then(setCfg), api.list().then((l) => setCount(l.length))]).catch((e) => setError((e as Error).message))
+  }, [])
   const wipe = async () => {
     if (!confirm('Delete every session, video, report, note and profile stored for this browser? This cannot be undone.')) return
-    await api.removeAll()
-    setDone(true); setCount(0)
+    setError('')
+    try { await api.removeAll(); setDone(true); setCount(0) } catch (e) { setError((e as Error).message) }
   }
   return (
     <div className="narrow">
@@ -44,6 +47,7 @@ export default function Privacy() {
       <div className="card">
         <h3>Delete everything</h3>
         <p className="muted">{count === null ? '' : `${count} session${count === 1 ? '' : 's'} stored for this browser.`}</p>
+        {error && <p className="alert" role="alert">{error}</p>}
         {done ? <p>All data for this browser has been deleted.</p> : <button className="btn danger" onClick={wipe} disabled={!count}>Delete all my data</button>}
       </div>
     </div>

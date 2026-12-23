@@ -38,11 +38,13 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [shares, setShares] = useState<Share[]>([])
   const [fresh, setFresh] = useState<Share | null>(null)
+  const [copied, setCopied] = useState('')
   const [days, setDays] = useState(cfg?.share_ttl_days ?? 7)
   const [error, setError] = useState('')
   const loadShares = () => api.shares(s.id).then(setShares).catch(() => {})
   useEffect(() => { api.profiles().then(setProfiles).catch(() => {}); loadShares() }, [s.id]) // eslint-disable-line
   const add = () => { localStorage.setItem('author', author); api.addComment(s.id, { t: getTime(), body, author }).then(() => { setBody(''); reload() }).catch(err(setError)) }
+  const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => setCopied('Copied.'), () => setCopied('Could not copy. Select the link and copy it yourself.'))
   const link = fresh ? `${window.location.origin}${fresh.path}` : ''
   return (
     <section className="card no-print">
@@ -59,11 +61,11 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
       <ul className="plain">
         {comments.map((c) => (
           <li key={c.id} className="row"><button className="chip play" onClick={() => seek(c.t)}>▶ {fmtTime(c.t)}</button><span>{c.author && <strong>{c.author}: </strong>}{c.body}</span><span className="spacer" />
-            <button className="icon" aria-label="Delete comment" onClick={() => api.delComment(s.id, c.id).then(reload)}>✕</button></li>
+            <button className="icon" aria-label="Delete comment" onClick={() => api.delComment(s.id, c.id).then(reload).catch(err(setError))}>✕</button></li>
         ))}
         {drawings.map((d) => (
           <li key={d.id} className="row"><button className="chip play" onClick={() => seek(d.t)}>✎ {fmtTime(d.t)}</button><span className="muted">Drawing ({d.shapes.length} {d.shapes.length === 1 ? 'shape' : 'shapes'}){d.note ? ` — ${d.note}` : ''}</span><span className="spacer" />
-            <button className="icon" aria-label="Delete drawing" onClick={() => api.delDrawing(s.id, d.id).then(reload)}>✕</button></li>
+            <button className="icon" aria-label="Delete drawing" onClick={() => api.delDrawing(s.id, d.id).then(reload).catch(err(setError))}>✕</button></li>
         ))}
       </ul>
       <div className="row">
@@ -76,14 +78,14 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
       <p className="muted small">Anyone with the link can watch the video and read the report, comments and drawings until it expires or you revoke it. They cannot change anything or see your other sessions. Discomfort and injury-history details you entered are never included.</p>
       <div className="row">
         <label className="check">Expires in <select className="inline" value={days} onChange={(e) => setDays(Number(e.target.value))}>{[1, 3, 7, 14, 30].filter((d) => d <= (cfg?.share_max_ttl_days ?? 30)).map((d) => <option key={d} value={d}>{d} day{d > 1 ? 's' : ''}</option>)}</select></label>
-        <button className="btn" onClick={() => api.addShare(s.id, days).then((x) => { setFresh(x); loadShares() }).catch(err(setError))}>Create link</button>
+        <button className="btn" onClick={() => api.addShare(s.id, days).then((x) => { setFresh(x); setCopied(''); loadShares() }).catch(err(setError))}>Create link</button>
       </div>
       {fresh && <div className="note"><strong>Copy this link now.</strong> It is not stored and cannot be shown again.<br /><input className="inline grow" readOnly value={link} onFocus={(e) => e.target.select()} />
-        <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(link)}>Copy</button></div>}
+        <button className="btn ghost" onClick={copy}>Copy</button> <span className="small" role="status">{copied}</span></div>}
       <ul className="plain">
         {shares.map((x) => (
           <li key={x.id} className="row"><span>Link created {fmtDate(x.created_at)}</span><span className="muted small">{x.revoked_at ? 'revoked' : x.active ? `expires ${fmtDate(x.expires_at)}` : 'expired'}</span><span className="spacer" />
-            {x.active && <button className="btn ghost" onClick={() => api.revokeShare(s.id, x.id).then(() => { loadShares(); if (fresh?.id === x.id) setFresh(null) })}>Revoke</button>}</li>
+            {x.active && <button className="btn ghost" onClick={() => api.revokeShare(s.id, x.id).then(() => { loadShares(); if (fresh?.id === x.id) setFresh(null) }).catch((e) => setError(`The link was not revoked and still works. ${(e as Error).message}`))}>Revoke</button>}</li>
         ))}
       </ul>
     </section>
@@ -157,10 +159,10 @@ export function LabelTool({ id, getTime, seek }: { id: string; getTime: () => nu
   const [d, setD] = useState<{ start: number | null; contact: number | null; end: number | null; type: string; contact_kind: string }>({ start: null, contact: null, end: null, type: 'forehand', contact_kind: 'contact' })
   const [msg, setMsg] = useState('')
   useEffect(() => { api.labels(id).then(setL).catch(err(setMsg)) }, [id])
-  if (!l) return <p className="muted">Loading…</p>
+  if (!l) return <p className={msg ? 'alert' : 'muted'}>{msg || 'Loading…'}</p>
   const set = (p: Partial<LabelSet>) => setL({ ...l, ...p })
   const ok = d.start !== null && d.contact !== null && d.end !== null && d.start <= d.contact && d.contact <= d.end
-  const save = (next: LabelSet) => api.setLabels(id, next).then((x) => { setL(x); setMsg('Saved.') }).catch(err(setMsg))
+  const save = (next: LabelSet) => api.setLabels(id, next).then((x) => { setL(x); setMsg('Saved.'); return true }).catch((e) => { err(setMsg)(e); return false })
   const mark = (k: 'start' | 'contact' | 'end') => setD({ ...d, [k]: Math.round(getTime() * 1000) / 1000 })
   return (
     <section className="card">
@@ -184,7 +186,7 @@ export function LabelTool({ id, getTime, seek }: { id: string; getTime: () => nu
           <button className="btn ghost" onClick={() => mark('end')}>End {d.end !== null && `(${d.end.toFixed(2)})`}</button>
           <select value={d.type} onChange={(e) => setD({ ...d, type: e.target.value })} aria-label="Stroke type">{['forehand', 'backhand', 'serve', 'other'].map((t) => <option key={t} value={t}>{cap(t)}</option>)}</select>
           <select value={d.contact_kind} onChange={(e) => setD({ ...d, contact_kind: e.target.value })} aria-label="What the contact time marks"><option value="contact">Ball contact seen</option><option value="peak">No ball / contact not visible</option></select>
-          <button className="btn" disabled={!ok || !l.labeller.trim()} onClick={() => { save({ ...l, strokes: [...l.strokes, d as LabelStroke].sort((a, b) => a.contact - b.contact) }); setD({ ...d, start: null, contact: null, end: null }) }}>Add label</button>
+          <button className="btn" disabled={!ok || !l.labeller.trim()} onClick={() => { save({ ...l, strokes: [...l.strokes, d as LabelStroke].sort((a, b) => a.contact - b.contact) }).then((saved) => { if (saved) setD((x) => ({ ...x, start: null, contact: null, end: null })) }) }}>Add label</button>
         </div>
         {!l.labeller.trim() && <p className="muted small">Enter your name first: every label file records who made it.</p>}
       </div>
@@ -206,7 +208,7 @@ export function AnnotateTool({ id, frame, pending, setPending, seekFrame }: { id
   const [csv, setCsv] = useState<Record<string, unknown> | null>(null)
   const [offset, setOffset] = useState(0)
   useEffect(() => { api.annotations(id).then(setA).catch(err(setMsg)) }, [id])
-  if (!a) return <p className="muted">Loading…</p>
+  if (!a) return <p className={msg ? 'alert' : 'muted'}>{msg || 'Loading…'}</p>
   const next = JOINTS.find((j) => !(j in pending))
   const saveFrame = () => {
     const f = frame()
@@ -245,7 +247,7 @@ export function AnnotateTool({ id, frame, pending, setPending, seekFrame }: { id
       <p className="muted small">Upload a CSV with a <code>time_s</code> column and any of <code>knee_flexion_left</code>, <code>knee_flexion_right</code>, <code>elbow_angle_left</code>, <code>elbow_angle_right</code>, <code>trunk_lean</code> (degrees). The file is used for this comparison only and is not stored.</p>
       <div className="row">
         <label className="check">Time offset (s) <input className="inline" type="number" step="0.01" value={offset} onChange={(e) => setOffset(Number(e.target.value))} style={{ width: 90 }} /></label>
-        <input type="file" accept=".csv,text/csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) f.text().then((t) => api.mocap(id, t, offset)).then(setCsv).catch(err(setMsg)) }} />
+        <input type="file" accept=".csv,text/csv" onClick={(e) => { e.currentTarget.value = '' }} onChange={(e) => { const f = e.target.files?.[0]; if (f) f.text().then((t) => api.mocap(id, t, offset)).then(setCsv).catch(err(setMsg)) }} />
       </div>
       {mc && <table className="mini"><thead><tr><th>Angle</th><th>Method</th><th>n</th><th>Mean signed</th><th>Mean abs</th><th>RMSE</th></tr></thead>
         <tbody>{Object.entries(mc).flatMap(([k, v]) => Object.entries(v.methods).map(([m, e]) => <tr key={k + m}><th>{k.replace(/_/g, ' ')}</th><td>{m === 'image_plane' ? '2D image plane' : 'single-camera 3D estimate'}</td><td>{e.n}</td><td>{e.mean_signed_deg ?? '–'}</td><td>{e.mean_abs_deg ?? '–'}</td><td>{e.rmse_deg ?? '–'}</td></tr>))}</tbody></table>}
@@ -290,12 +292,12 @@ export function ReviewFindings({ s, onShow }: { s: Session; onShow: (a: number, 
               {f.occurrences.map((o) => {
                 const r = mine(f, o.stroke_id)
                 return <tr key={o.stroke_id}><td><button className="chip play" onClick={() => onShow(o.start, o.end, o.stroke_id)}>▶ {fmtTime(o.time ?? o.start)}</button></td><td className="muted">measured {o.value}</td>
-                  <td><div className="seg small">{(['correct', 'incorrect', 'unsure'] as const).map((v) => <button key={v} disabled={who.trim().length < 3} className={r?.verdict === v ? 'on' : ''} onClick={() => put(f, o.stroke_id, { verdict: v })}>{v === 'correct' ? 'Observation is true' : v === 'incorrect' ? 'Not true' : 'Unsure'}</button>)}</div></td></tr>
+                  <td><div className="seg small">{(['correct', 'incorrect', 'unsure'] as const).map((v) => <button key={v} disabled={who.trim().length < 3} className={r?.verdict === v ? 'on' : ''} aria-pressed={r?.verdict === v} onClick={() => put(f, o.stroke_id, { verdict: v })}>{v === 'correct' ? 'Observation is true' : v === 'incorrect' ? 'Not true' : 'Unsure'}</button>)}</div></td></tr>
               })}
             </tbody></table>
             <div className="row">
               <span className="small">Is the cue appropriate?</span>
-              <div className="seg small">{([[true, 'Yes'], [false, 'No']] as const).map(([v, t]) => <button key={t} disabled={who.trim().length < 3} className={whole?.cue_ok === v ? 'on' : ''} onClick={() => put(f, null, { cue_ok: v })}>{t}</button>)}</div>
+              <div className="seg small">{([[true, 'Yes'], [false, 'No']] as const).map(([v, t]) => <button key={t} disabled={who.trim().length < 3} className={whole?.cue_ok === v ? 'on' : ''} aria-pressed={whole?.cue_ok === v} onClick={() => put(f, null, { cue_ok: v })}>{t}</button>)}</div>
               <input className="inline grow" placeholder="Comment on the wording (saved when you leave the box)" maxLength={1000} defaultValue={whole?.comment || ''} key={whole?.id || f.id} onBlur={(e) => e.target.value !== (whole?.comment || '') && who.trim().length >= 3 && put(f, null, { comment: e.target.value })} />
             </div>
           </article>

@@ -299,3 +299,31 @@ Short dated notes on what changed. Details and numbers are in VALIDATION.md.
   - Push the 2026-12-09 and 2026-12-12 entries and merge them into main.
   - Film the same player closer and compare its held-out evaluation with p12_rally_front.
   - Check the five pages above in dark mode and at phone width, and log the results here.
+
+## 2026-12-21
+
+- Capture, Compare, Duo, Review and Privacy were checked in light and dark mode at phone width (375 px), open since 2026-11-30.
+- None of them scrolls sideways; text on them, Home, Progress and a session page now meets 4.5:1 contrast in both modes.
+- The check used two synthetic demo sessions and a simulated camera, not a real phone.
+- Fixed in dark mode: white slider tracks, an invisible selected segment and dim checklist ticks.
+- Fixed in light mode: faint and muted text, and the forehand and backhand tags, were below 4.5:1.
+- Compare and Progress tables now scroll on phones instead of squeezing, and Compare keeps session titles in their own case.
+- Fixed: leaving Capture while recording uploaded the unfinished clip.
+- Fixed: the camera error stayed on screen after a camera opened, and steadiness was reported as being checked with no camera.
+- Your data and Progress now say so when loading or deleting fails.
+- Selected buttons, upload progress, the Duo slider and the Review comment boxes are now announced to screen readers.
+- No pipeline or evaluation set changes today; the open p12_rally_front problems are unchanged.
+- Next up:
+  - Try Capture on a real phone.
+  - Film the same player closer and compare its held-out evaluation with p12_rally_front.
+
+## 2026-12-22
+
+- Home, the session page, the player and the coach and label tools were reviewed for silent failures and screen reader gaps; the 2026-12-21 review covered the other pages.
+- Failed deletes, profile changes, drawings, comments and share-link revokes now say so instead of doing nothing.
+- Fixed: one failed request stopped the processing page from updating until it was reloaded.
+- Fixed: choosing "Change player" could not be undone without reloading.
+- Fixed: marked label times were lost when saving failed, and the same motion-capture file could not be compared again with a new offset.
+- Checked in the browser with a synthetic demo session and forced request failures; the motion-capture and interrupted-touch fixes were not exercised.
+- No pipeline or evaluation set changes today.
+- Next up is unchanged: try Capture on a real phone, and film the same player closer.

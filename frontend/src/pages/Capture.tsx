@@ -28,9 +28,9 @@ export default function Capture() {
     let dead = false
     if (noCamera) return
     navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } }, audio: false })
-      .then((s) => { if (dead) return s.getTracks().forEach((t) => t.stop()); stream.current = s; setLive(true); if (video.current) { video.current.srcObject = s; video.current.play().catch(() => {}) } })
+      .then((s) => { if (dead) return s.getTracks().forEach((t) => t.stop()); stream.current = s; setLive(true); setError(''); if (video.current) { video.current.srcObject = s; video.current.play().catch(() => {}) } })
       .catch(() => setError('Camera access was refused or no camera was found. Allow the camera for this site, or record with your camera app and upload the file.'))
-    return () => { dead = true; stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null }
+    return () => { dead = true; if (rec.current) rec.current.onstop = null; stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null }
   }, [facing, noCamera])
 
   // framing guidance: steadiness is judged here from consecutive frames; the rest from a snapshot checked on the server (not stored)
@@ -79,7 +79,7 @@ export default function Capture() {
     rec.current = r; r.start(1000); setSecs(0); setRecording(true)
   }
   const stop = () => { if (rec.current?.state === 'recording') rec.current.stop(); setRecording(false) }
-  const checks = [...(f?.checks || []), { key: 'steady', ok: steady, message: steady === null ? 'Checking steadiness…' : steady ? 'Camera is steady.' : 'The camera is moving. Put it on a tripod or prop it against the fence.' }]
+  const checks = [...(f?.checks || []), { key: 'steady', ok: steady, message: steady === null ? (live ? 'Checking steadiness…' : 'Steadiness is checked once the camera is on.') : steady ? 'Camera is steady.' : 'The camera is moving. Put it on a tripod or prop it against the fence.' }]
   const ready = !!f?.ready && steady === true
 
   return (
@@ -90,7 +90,7 @@ export default function Capture() {
         <div>
           <div className="stage"><video ref={video} muted playsInline />{recording && <span className="rec">● REC {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</span>}</div>
           <div className="controls">
-            {busy !== null ? <div className="progress grow" aria-label="Uploading"><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
+            {busy !== null ? <div className="progress grow" role="progressbar" aria-label="Uploading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(busy * 100)}><div style={{ width: `${Math.round(busy * 100)}%` }} /><span>Uploading… {Math.round(busy * 100)}%</span></div>
               : recording ? <button className="btn primary" onClick={stop}>Stop and analyse</button>
                 : <><button className="btn primary" disabled={!live && !f} onClick={start}>{ready ? 'Start recording' : 'Record anyway'}</button>
                   <button className="btn ghost" onClick={() => { setLive(false); setFacing(facing === 'user' ? 'environment' : 'user') }}>Switch camera</button></>}
@@ -101,8 +101,8 @@ export default function Capture() {
           <ul className="checks">{checks.map((c) => <li key={c.key} className={c.ok === true ? 'ok' : c.ok === false ? 'bad' : 'wait'}>{c.message}</li>)}</ul>
           {!f && !shownError && <p className="muted small">Waiting for the first check…</p>}
           <p className="muted small">While you set up, a small snapshot is sent to this server about every second and a half to check the framing. Snapshots are looked at and discarded, never stored. Checking stops when recording starts. The recording itself then goes through the normal upload and analysis.</p>
-          <fieldset className="choice"><legend>Playing hand</legend><div className="seg">{[['right', 'Right'], ['left', 'Left']].map(([v, t]) => <button type="button" key={v} className={intake.handedness === v ? 'on' : ''} onClick={() => setIntake({ ...intake, handedness: v })}>{t}</button>)}</div></fieldset>
-          <fieldset className="choice"><legend>Backhand</legend><div className="seg">{[['two_handed', 'Two-handed'], ['one_handed', 'One-handed']].map(([v, t]) => <button type="button" key={v} className={intake.backhand_style === v ? 'on' : ''} onClick={() => setIntake({ ...intake, backhand_style: v })}>{t}</button>)}</div></fieldset>
+          <fieldset className="choice"><legend>Playing hand</legend><div className="seg">{[['right', 'Right'], ['left', 'Left']].map(([v, t]) => <button type="button" key={v} className={intake.handedness === v ? 'on' : ''} aria-pressed={intake.handedness === v} onClick={() => setIntake({ ...intake, handedness: v })}>{t}</button>)}</div></fieldset>
+          <fieldset className="choice"><legend>Backhand</legend><div className="seg">{[['two_handed', 'Two-handed'], ['one_handed', 'One-handed']].map(([v, t]) => <button type="button" key={v} className={intake.backhand_style === v ? 'on' : ''} aria-pressed={intake.backhand_style === v} onClick={() => setIntake({ ...intake, backhand_style: v })}>{t}</button>)}</div></fieldset>
           <p className="muted small">Up to {cfg ? Math.round(cfg.max_duration_s / 60) : 3} minutes. Browser recording is usually 30 fps; your phone's own camera app at 60 fps gives a better result if you can upload that instead.</p>
         </div>
       </div>

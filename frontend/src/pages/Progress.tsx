@@ -9,8 +9,10 @@ export default function ProgressPage() {
   const [pid, setPid] = useState('')
   const [p, setP] = useState<Progress | null>(null)
   const [stroke, setStroke] = useState('serve')
+  const [error, setError] = useState('')
   useEffect(() => { api.profiles().then(setProfiles).catch(() => {}) }, [])
-  useEffect(() => { api.progress(pid || undefined).then(setP).catch(() => {}) }, [pid])
+  useEffect(() => { api.progress(pid || undefined).then((x) => { setP(x); setError('') }).catch((e) => setError((e as Error).message)) }, [pid])
+  if (error) return <div className="narrow"><div className="card"><h2>Can't load progress</h2><p>{error}</p><a className="btn" href="#/">Back</a></div></div>
   if (!p) return <div className="narrow"><p className="muted">Loading…</p></div>
   const rows = p.sessions.filter((s) => s.stroke_summary[stroke])
   return (
@@ -20,7 +22,7 @@ export default function ProgressPage() {
       <div className="card">
         <div className="row">
           <label className="check">Player <select className="inline" value={pid} onChange={(e) => setPid(e.target.value)}><option value="">All sessions in this browser</option>{profiles.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-          <div className="seg small">{['serve', 'forehand', 'backhand'].map((s) => <button key={s} className={stroke === s ? 'on' : ''} onClick={() => setStroke(s)}>{cap(s)}</button>)}</div>
+          <div className="seg small">{['serve', 'forehand', 'backhand'].map((s) => <button key={s} className={stroke === s ? 'on' : ''} aria-pressed={stroke === s} onClick={() => setStroke(s)}>{cap(s)}</button>)}</div>
         </div>
         {rows.length === 0 ? <p className="muted">No finished sessions with {stroke}s yet.</p> : (
           <div className="scroll">

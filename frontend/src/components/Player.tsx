@@ -56,6 +56,7 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
   const [color, setColor] = useState('yellow')
   const [draft, setDraft] = useState<Shape[]>([])
   const [note, setNote] = useState('')
+  const [saveError, setSaveError] = useState('')
   const live = useRef({ show, draft, drawings, box, marks, tool, color, current: null as Shape | null })
   live.current = { ...live.current, show, draft, drawings, box, marks, tool, color }
 
@@ -176,7 +177,8 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
   }
   const save = async () => {
     if (!onSaveDrawing || !draft.length) return
-    await onSaveDrawing(video.current?.currentTime ?? 0, draft, note)
+    setSaveError('')
+    try { await onSaveDrawing(video.current?.currentTime ?? 0, draft, note) } catch (e) { return setSaveError(`The drawing was not saved. ${(e as Error).message}`) }
     setDraft([]); setNote(''); setTool('')
   }
 
@@ -184,9 +186,9 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
     <div className="player">
       <div className="stage">
         <video ref={video} src={`${base}/video`} playsInline muted preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={toggle} />
-        <canvas ref={canvas} aria-hidden={!interactive} className={interactive ? 'draw' : ''} onPointerDown={down} onPointerMove={move} onPointerUp={up} />
+        <canvas ref={canvas} aria-hidden={!interactive} className={interactive ? 'draw' : ''} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
       </div>
-      <div className="timeline" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); stopLoop(); seek(((e.clientX - r.left) / r.width) * duration) }} role="slider" aria-label="Video position" aria-valuemin={0} aria-valuemax={duration} aria-valuenow={t} tabIndex={0}
+      <div className="timeline" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); stopLoop(); seek(((e.clientX - r.left) / r.width) * duration) }} role="slider" aria-label="Video position" aria-valuemin={0} aria-valuemax={duration} aria-valuenow={t} aria-valuetext={`${fmtTime(t)} of ${fmtTime(duration)}`} tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}>
         {strokes.map((s) => (
           <button key={s.id} className={`seg-mark k-${s.type} ${activeStroke === s.id ? 'active' : ''}`} style={{ left: `${(s.start / duration) * 100}%`, width: `${Math.max(((s.end - s.start) / duration) * 100, 0.8)}%` }}
@@ -204,7 +206,7 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
         <span className="spacer" />
         {looping && <button className="btn ghost" onClick={stopLoop}>Stop looping clip</button>}
         <div className="seg small" role="group" aria-label="Playback speed">
-          {[0.25, 0.5, 1].map((r) => <button key={r} className={rate === r ? 'on' : ''} onClick={() => setRate(r)}>{r}×</button>)}
+          {[0.25, 0.5, 1].map((r) => <button key={r} className={rate === r ? 'on' : ''} aria-pressed={rate === r} onClick={() => setRate(r)}>{r}×</button>)}
         </div>
         <label className="check"><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Skeleton</label>
       </div>
@@ -212,14 +214,15 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
         <div className="controls drawbar no-print">
           <span className="muted small">Draw on this frame:</span>
           <div className="seg small" role="group" aria-label="Drawing tool">
-            {(['line', 'angle', 'free'] as const).map((k) => <button key={k} className={tool === k ? 'on' : ''} onClick={() => { live.current.current = null; setTool(tool === k ? '' : k) }}>{k === 'free' ? 'Freehand' : k === 'line' ? 'Line' : 'Angle'}</button>)}
+            {(['line', 'angle', 'free'] as const).map((k) => <button key={k} className={tool === k ? 'on' : ''} aria-pressed={tool === k} onClick={() => { live.current.current = null; setTool(tool === k ? '' : k) }}>{k === 'free' ? 'Freehand' : k === 'line' ? 'Line' : 'Angle'}</button>)}
           </div>
-          {tool && <div className="seg small" role="group" aria-label="Colour">{Object.keys(COLORS).map((c) => <button key={c} className={color === c ? 'on' : ''} onClick={() => setColor(c)} aria-label={c}><i className="swatch" style={{ background: COLORS[c] }} /></button>)}</div>}
+          {tool && <div className="seg small" role="group" aria-label="Colour">{Object.keys(COLORS).map((c) => <button key={c} className={color === c ? 'on' : ''} aria-pressed={color === c} onClick={() => setColor(c)} aria-label={c}><i className="swatch" style={{ background: COLORS[c] }} /></button>)}</div>}
           {draft.length > 0 && <>
             <input className="inline" placeholder="Note (optional)" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
             <button className="btn" onClick={save}>Save drawing</button>
             <button className="btn ghost" onClick={() => setDraft(draft.slice(0, -1))}>Undo</button>
           </>}
+          {saveError && <p className="alert" role="alert">{saveError}</p>}
           {tool === 'angle' && <span className="muted small">Click three points; the middle one is the joint. The angle is a 2D picture angle, not a joint measurement.</span>}
         </div>
       )}
