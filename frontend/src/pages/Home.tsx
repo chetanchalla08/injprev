@@ -40,6 +40,7 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
 export default function Home() {
   const [cfg, setCfg] = useState<Config | null>(null)
   const [sessions, setSessions] = useState<SessionSummary[]>([])
+  const [listState, setListState] = useState<'loading' | 'ok' | 'failed'>('loading')
   const [file, setFile] = useState<File | null>(null)
   const [intake, setIntake] = useState<Intake>(EMPTY)
   const [more, setMore] = useState(false)
@@ -55,7 +56,7 @@ export default function Home() {
   const [newName, setNewName] = useState('')
   const loadProfiles = () => api.profiles().then(setProfiles).catch(() => {})
 
-  const refresh = () => api.list().then(setSessions).catch(() => {})
+  const refresh = () => api.list().then((x) => { setSessions(x); setListState('ok') }).catch(() => setListState('failed'))
   useEffect(() => {
     api.config().then(setCfg).catch(() => setError('Cannot reach the server. Is the backend running?'))
     refresh(); loadProfiles()
@@ -227,7 +228,7 @@ export default function Home() {
         </div>
         {listError && <p className="alert" role="alert">{listError}</p>}
         {sessions.length === 0 ? (
-          <p className="muted empty">Nothing here yet. Sessions you upload from this browser appear here.</p>
+          <p className="muted empty">{listState === 'ok' ? 'Nothing here yet. Sessions you upload from this browser appear here.' : listState === 'loading' ? 'Loading…' : 'Your sessions could not be loaded. Trying again…'}</p>
         ) : (
           <ul className="sessions">
             {sessions.map((s) => (
