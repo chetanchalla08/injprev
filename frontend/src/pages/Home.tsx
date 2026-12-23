@@ -69,7 +69,8 @@ export default function Home() {
 
   const choose = (f: File | undefined) => {
     setError('')
-    if (!f || !cfg) return
+    if (!f) return
+    if (!cfg) return setError('Cannot reach the server, so the video cannot be checked. Reload the page and try again.')
     const ext = '.' + (f.name.split('.').pop() || '').toLowerCase()
     if (!cfg.extensions.includes(ext)) return setError(`That file type isn't supported. Use ${cfg.extensions.join(', ')}.`)
     if (f.size > cfg.max_upload_mb * 1024 * 1024) return setError(`That file is ${(f.size / 1048576).toFixed(0)} MB; the limit is ${cfg.max_upload_mb} MB. Trim the clip and try again.`)
