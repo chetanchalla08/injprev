@@ -14,6 +14,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
   const [s, setS] = useState<Session | null>(null)
   const [cfg, setCfg] = useState<Config | null>(null)
   const [error, setError] = useState('')
+  const [loadError, setLoadError] = useState('')
   const [view, setView] = useState<View>('player')
   const [activeStroke, setActiveStroke] = useState<string | null>(null)
   const [comments, setComments] = useState<Comment[]>([])
@@ -24,13 +25,13 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
   const shared = !!shareToken
   const base = shared ? `/api/shared/${shareToken}` : `/api/sessions/${id}`
 
-  const load = useCallback(() => (shared ? api.shared(shareToken!) : api.get(id!)).then((x) => { setS(x); if (shared) { setComments(x.comments || []); setDrawings(x.drawings || []) } }).catch((e) => setError((e as Error).message)), [id, shared, shareToken])
+  const load = useCallback(() => (shared ? api.shared(shareToken!) : api.get(id!)).then((x) => { setS(x); setLoadError(''); if (shared) { setComments(x.comments || []); setDrawings(x.drawings || []) } }).catch((e) => setLoadError((e as Error).message)), [id, shared, shareToken])
   const loadNotes = useCallback(() => { if (!shared && id) { api.comments(id).then(setComments).catch(() => {}); api.drawings(id).then(setDrawings).catch(() => {}) } }, [id, shared])
   useEffect(() => { load(); loadNotes(); if (!shared) api.config().then(setCfg).catch(() => {}) }, [load, loadNotes, shared])
   useEffect(() => {
     if (!s || !ACTIVE.has(s.status)) return
-    const t = setTimeout(load, 1000)
-    return () => clearTimeout(t)
+    const t = setInterval(load, 1000) // an interval, so one failed request does not end the polling
+    return () => clearInterval(t)
   }, [s, load])
 
   const remove = async () => {
@@ -40,7 +41,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
   }
   const act = (p: Promise<unknown>) => p.then(load).catch((e) => setError((e as Error).message))
 
-  if (error && !s) return <div className="narrow"><div className="card"><h2>{shared ? 'Link not available' : 'Session not available'}</h2><p>{error}</p><p className="muted">{shared ? 'Ask the person who sent it for a new link.' : 'It may have been deleted, expired, or been created in a different browser.'}</p>{!shared && <a className="btn" href="#/">Back to sessions</a>}</div></div>
+  if (loadError && !s) return <div className="narrow"><div className="card"><h2>{shared ? 'Link not available' : 'Session not available'}</h2><p>{loadError}</p><p className="muted">{shared ? 'Ask the person who sent it for a new link.' : 'It may have been deleted, expired, or been created in a different browser.'}</p>{!shared && <a className="btn" href="#/">Back to sessions</a>}</div></div>
   if (!s) return <div className="narrow"><p className="muted">Loading…</p></div>
 
   if (ACTIVE.has(s.status)) {
@@ -131,7 +132,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
               <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => { setView(v); setPending({}) }}>{label}</button>
             ))}
           </div>
-          {error && <p className="alert">{error}</p>}
+          {(error || loadError) && <p className="alert">{error || loadError}</p>}
           {!shared && r.tracking_events && <ConfirmPlayer segments={r.tracking_events.segments} onShow={showSeg} onDecide={(seg, d) => api.decideSegment(s.id, seg, d).then(setS).catch((e) => setError((e as Error).message))} />}
           {view === 'label' && <LabelTool id={s.id} getTime={() => player.current?.time() ?? 0} seek={(t) => player.current?.seek(t)} />}
           {view === 'annotate' && <AnnotateTool id={s.id} frame={() => player.current?.frame() ?? 0} pending={pending} setPending={setPending} seekFrame={(f) => player.current?.seek(f / r.meta.fps)} />}
