@@ -45,6 +45,7 @@ export default function Home() {
   const [more, setMore] = useState(false)
   const [busy, setBusy] = useState<number | null>(null)
   const [error, setError] = useState('')
+  const [listError, setListError] = useState('')
   const [picked, setPicked] = useState<string[]>([])
   const [drag, setDrag] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -86,7 +87,8 @@ export default function Home() {
 
   const remove = async (s: SessionSummary) => {
     if (!confirm(`Delete "${s.title}"? The video, landmark data, report, comments, drawings, labels and share links will be removed.`)) return
-    await api.remove(s.id)
+    setListError('')
+    try { await api.remove(s.id) } catch (e) { return setListError(`"${s.title}" was not deleted. ${(e as Error).message}`) }
     setPicked((p) => p.filter((x) => x !== s.id))
     refresh()
   }
@@ -222,6 +224,7 @@ export default function Home() {
             {picked.length >= 1 && <a className="btn" href={`#/duo/${picked[0]}/${picked[1] || picked[0]}`}>Strokes side by side</a>}
           </div>
         </div>
+        {listError && <p className="alert" role="alert">{listError}</p>}
         {sessions.length === 0 ? (
           <p className="muted empty">Nothing here yet. Sessions you upload from this browser appear here.</p>
         ) : (
