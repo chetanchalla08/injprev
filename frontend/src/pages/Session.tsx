@@ -53,6 +53,8 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
           <p className="muted">Step {phase} of 2 · {s.stage || 'Queued'}</p>
           <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(s.progress * 100)}><div style={{ width: `${Math.max(3, Math.round(s.progress * 100))}%` }} /></div>
           <p className="muted small">Pose estimation runs on every frame, so a one-minute clip can take a couple of minutes. You can leave this page; the session will be in your list.</p>
+          {error && <p className="alert" role="alert">{error}</p>}
+          {loadError && <p className="alert" role="alert">Progress could not be checked. Trying again…</p>}
           <button className="link" onClick={remove}>Cancel and delete</button>
         </div>
       </div>
