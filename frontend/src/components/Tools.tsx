@@ -59,11 +59,11 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
       <ul className="plain">
         {comments.map((c) => (
           <li key={c.id} className="row"><button className="chip play" onClick={() => seek(c.t)}>▶ {fmtTime(c.t)}</button><span>{c.author && <strong>{c.author}: </strong>}{c.body}</span><span className="spacer" />
-            <button className="icon" aria-label="Delete comment" onClick={() => api.delComment(s.id, c.id).then(reload)}>✕</button></li>
+            <button className="icon" aria-label="Delete comment" onClick={() => api.delComment(s.id, c.id).then(reload).catch(err(setError))}>✕</button></li>
         ))}
         {drawings.map((d) => (
           <li key={d.id} className="row"><button className="chip play" onClick={() => seek(d.t)}>✎ {fmtTime(d.t)}</button><span className="muted">Drawing ({d.shapes.length} {d.shapes.length === 1 ? 'shape' : 'shapes'}){d.note ? ` — ${d.note}` : ''}</span><span className="spacer" />
-            <button className="icon" aria-label="Delete drawing" onClick={() => api.delDrawing(s.id, d.id).then(reload)}>✕</button></li>
+            <button className="icon" aria-label="Delete drawing" onClick={() => api.delDrawing(s.id, d.id).then(reload).catch(err(setError))}>✕</button></li>
         ))}
       </ul>
       <div className="row">
