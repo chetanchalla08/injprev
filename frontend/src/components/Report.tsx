@@ -143,7 +143,7 @@ function StrokeEditor({ strokes, getTime, onEdit, onShow, activeStroke, clinicia
                     <td><button className="chip play no-print" onClick={() => onShow(s.start, s.end, s.id)}>▶ {fmtTime(s.peak)}</button><span className="print-only">{fmtTime(s.peak)}</span></td>
                     <td className="muted small" title={s.timing?.label}>{s.timing?.source === 'ball_contact' ? 'ball contact' : s.timing?.source === 'highest_hand' ? 'highest hand' : 'peak hand speed'}</td>
                     <td>
-                      <select value={s.type} disabled={busy || readOnly} aria-label="Stroke type" onChange={(e) => send(base().map((x) => (x.id === s.id ? { ...x, type: e.target.value } : x)))}>
+                      <select value={s.type} disabled={busy || readOnly} aria-label={`Stroke type at ${fmtTime(s.peak)}`} onChange={(e) => send(base().map((x) => (x.id === s.id ? { ...x, type: e.target.value } : x)))}>
                         {TYPES.map((t) => <option key={t} value={t}>{t === 'unclassified' ? 'Unlabelled' : cap(t)}</option>)}
                       </select>
                     </td>
@@ -156,9 +156,9 @@ function StrokeEditor({ strokes, getTime, onEdit, onShow, activeStroke, clinicia
                       </>
                     ) : <td colSpan={3} className="muted">{s.quality.reason}</td>}
                     <td className="no-print">
-                      <button className="link" onClick={() => setOpen(open === s.id ? null : s.id)}>{open === s.id ? 'Less' : 'Detail'}</button>{' '}
+                      <button className="link" aria-expanded={open === s.id} aria-label={`${open === s.id ? 'Less' : 'Detail'} for the stroke at ${fmtTime(s.peak)}`} onClick={() => setOpen(open === s.id ? null : s.id)}>{open === s.id ? 'Less' : 'Detail'}</button>{' '}
                       {clinician && !readOnly && s.quality.assessable && <><button className="link" onClick={() => setPlot(plot === s.id ? null : s.id)}>{plot === s.id ? 'Hide plot' : 'Angles'}</button>{' '}</>}
-                      {!readOnly && <button className="icon" disabled={busy} aria-label="Remove stroke" title="Remove" onClick={() => send(base().filter((x) => x.id !== s.id))}>✕</button>}
+                      {!readOnly && <button className="icon" disabled={busy} aria-label={`Remove stroke at ${fmtTime(s.peak)}`} title="Remove" onClick={() => send(base().filter((x) => x.id !== s.id))}>✕</button>}
                     </td>
                   </tr>,
                   open === s.id && (
