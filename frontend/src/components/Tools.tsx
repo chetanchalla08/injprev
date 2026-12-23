@@ -38,11 +38,13 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [shares, setShares] = useState<Share[]>([])
   const [fresh, setFresh] = useState<Share | null>(null)
+  const [copied, setCopied] = useState('')
   const [days, setDays] = useState(cfg?.share_ttl_days ?? 7)
   const [error, setError] = useState('')
   const loadShares = () => api.shares(s.id).then(setShares).catch(() => {})
   useEffect(() => { api.profiles().then(setProfiles).catch(() => {}); loadShares() }, [s.id]) // eslint-disable-line
   const add = () => { localStorage.setItem('author', author); api.addComment(s.id, { t: getTime(), body, author }).then(() => { setBody(''); reload() }).catch(err(setError)) }
+  const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => setCopied('Copied.'), () => setCopied('Could not copy. Select the link and copy it yourself.'))
   const link = fresh ? `${window.location.origin}${fresh.path}` : ''
   return (
     <section className="card no-print">
@@ -76,10 +78,10 @@ export function CoachPanel({ s, cfg, comments, drawings, getTime, seek, reload }
       <p className="muted small">Anyone with the link can watch the video and read the report, comments and drawings until it expires or you revoke it. They cannot change anything or see your other sessions. Discomfort and injury-history details you entered are never included.</p>
       <div className="row">
         <label className="check">Expires in <select className="inline" value={days} onChange={(e) => setDays(Number(e.target.value))}>{[1, 3, 7, 14, 30].filter((d) => d <= (cfg?.share_max_ttl_days ?? 30)).map((d) => <option key={d} value={d}>{d} day{d > 1 ? 's' : ''}</option>)}</select></label>
-        <button className="btn" onClick={() => api.addShare(s.id, days).then((x) => { setFresh(x); loadShares() }).catch(err(setError))}>Create link</button>
+        <button className="btn" onClick={() => api.addShare(s.id, days).then((x) => { setFresh(x); setCopied(''); loadShares() }).catch(err(setError))}>Create link</button>
       </div>
       {fresh && <div className="note"><strong>Copy this link now.</strong> It is not stored and cannot be shown again.<br /><input className="inline grow" readOnly value={link} onFocus={(e) => e.target.select()} />
-        <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(link)}>Copy</button></div>}
+        <button className="btn ghost" onClick={copy}>Copy</button> <span className="small" role="status">{copied}</span></div>}
       <ul className="plain">
         {shares.map((x) => (
           <li key={x.id} className="row"><span>Link created {fmtDate(x.created_at)}</span><span className="muted small">{x.revoked_at ? 'revoked' : x.active ? `expires ${fmtDate(x.expires_at)}` : 'expired'}</span><span className="spacer" />
