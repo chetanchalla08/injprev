@@ -35,7 +35,7 @@ export default function SessionPage({ id, shareToken }: { id?: string; shareToke
 
   const remove = async () => {
     if (!s || !confirm('Delete this session? The video, landmark data, report, comments, drawings, labels and share links will be removed.')) return
-    await api.remove(s.id)
+    try { await api.remove(s.id) } catch (e) { return setError(`The session was not deleted. ${(e as Error).message}`) }
     window.location.hash = '#/'
   }
   const act = (p: Promise<unknown>) => p.then(load).catch((e) => setError((e as Error).message))
