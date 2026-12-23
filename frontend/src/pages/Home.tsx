@@ -51,6 +51,7 @@ export default function Home() {
   const input = useRef<HTMLInputElement>(null)
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [profile, setProfile] = useState('')
+  const [profileError, setProfileError] = useState('')
   const [newName, setNewName] = useState('')
   const loadProfiles = () => api.profiles().then(setProfiles).catch(() => {})
 
@@ -255,12 +256,13 @@ export default function Home() {
         <ul className="sessions">
           {profiles.map((p) => (
             <li key={p.id}><span className="s-main"><strong>{p.name}</strong><span className="muted">{cap(p.handedness)}-handed · {cap(p.backhand_style)} backhand · {p.sessions} session{p.sessions === 1 ? '' : 's'}</span></span>
-              <button className="icon" aria-label={`Delete profile ${p.name}`} title="Delete profile (its sessions are kept)" onClick={() => confirm(`Delete the profile "${p.name}"? Its sessions are kept, unassigned.`) && api.delProfile(p.id).then(() => { loadProfiles(); refresh() })}>✕</button></li>
+              <button className="icon" aria-label={`Delete profile ${p.name}`} title="Delete profile (its sessions are kept)" onClick={() => confirm(`Delete the profile "${p.name}"? Its sessions are kept, unassigned.`) && api.delProfile(p.id).then(() => { setProfileError(''); loadProfiles(); refresh() }).catch((e) => setProfileError((e as Error).message))}>✕</button></li>
           ))}
         </ul>
+        {profileError && <p className="alert" role="alert">{profileError}</p>}
         <div className="row">
           <input className="inline" placeholder="Player name" maxLength={60} value={newName} onChange={(e) => setNewName(e.target.value)} />
-          <button className="btn" disabled={!newName.trim()} onClick={() => api.addProfile({ name: newName, handedness: intake.handedness, backhand_style: intake.backhand_style, skill_level: intake.skill_level }).then(() => { setNewName(''); loadProfiles() })}>Add profile</button>
+          <button className="btn" disabled={!newName.trim()} onClick={() => api.addProfile({ name: newName, handedness: intake.handedness, backhand_style: intake.backhand_style, skill_level: intake.skill_level }).then(() => { setProfileError(''); setNewName(''); loadProfiles() }).catch((e) => setProfileError((e as Error).message))}>Add profile</button>
           <span className="muted small">Uses the hand, level and backhand chosen above.</span>
         </div>
       </section>
