@@ -162,7 +162,7 @@ export function LabelTool({ id, getTime, seek }: { id: string; getTime: () => nu
   if (!l) return <p className={msg ? 'alert' : 'muted'}>{msg || 'Loading…'}</p>
   const set = (p: Partial<LabelSet>) => setL({ ...l, ...p })
   const ok = d.start !== null && d.contact !== null && d.end !== null && d.start <= d.contact && d.contact <= d.end
-  const save = (next: LabelSet) => api.setLabels(id, next).then((x) => { setL(x); setMsg('Saved.') }).catch(err(setMsg))
+  const save = (next: LabelSet) => api.setLabels(id, next).then((x) => { setL(x); setMsg('Saved.'); return true }).catch((e) => { err(setMsg)(e); return false })
   const mark = (k: 'start' | 'contact' | 'end') => setD({ ...d, [k]: Math.round(getTime() * 1000) / 1000 })
   return (
     <section className="card">
@@ -186,7 +186,7 @@ export function LabelTool({ id, getTime, seek }: { id: string; getTime: () => nu
           <button className="btn ghost" onClick={() => mark('end')}>End {d.end !== null && `(${d.end.toFixed(2)})`}</button>
           <select value={d.type} onChange={(e) => setD({ ...d, type: e.target.value })} aria-label="Stroke type">{['forehand', 'backhand', 'serve', 'other'].map((t) => <option key={t} value={t}>{cap(t)}</option>)}</select>
           <select value={d.contact_kind} onChange={(e) => setD({ ...d, contact_kind: e.target.value })} aria-label="What the contact time marks"><option value="contact">Ball contact seen</option><option value="peak">No ball / contact not visible</option></select>
-          <button className="btn" disabled={!ok || !l.labeller.trim()} onClick={() => { save({ ...l, strokes: [...l.strokes, d as LabelStroke].sort((a, b) => a.contact - b.contact) }); setD({ ...d, start: null, contact: null, end: null }) }}>Add label</button>
+          <button className="btn" disabled={!ok || !l.labeller.trim()} onClick={() => { save({ ...l, strokes: [...l.strokes, d as LabelStroke].sort((a, b) => a.contact - b.contact) }).then((saved) => { if (saved) setD((x) => ({ ...x, start: null, contact: null, end: null })) }) }}>Add label</button>
         </div>
         {!l.labeller.trim() && <p className="muted small">Enter your name first: every label file records who made it.</p>}
       </div>
