@@ -56,6 +56,7 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
   const [color, setColor] = useState('yellow')
   const [draft, setDraft] = useState<Shape[]>([])
   const [note, setNote] = useState('')
+  const [saveError, setSaveError] = useState('')
   const live = useRef({ show, draft, drawings, box, marks, tool, color, current: null as Shape | null })
   live.current = { ...live.current, show, draft, drawings, box, marks, tool, color }
 
@@ -176,7 +177,8 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
   }
   const save = async () => {
     if (!onSaveDrawing || !draft.length) return
-    await onSaveDrawing(video.current?.currentTime ?? 0, draft, note)
+    setSaveError('')
+    try { await onSaveDrawing(video.current?.currentTime ?? 0, draft, note) } catch (e) { return setSaveError(`The drawing was not saved. ${(e as Error).message}`) }
     setDraft([]); setNote(''); setTool('')
   }
 
@@ -220,6 +222,7 @@ const Player = forwardRef<PlayerHandle, Props>(function Player({ base, fps, dura
             <button className="btn" onClick={save}>Save drawing</button>
             <button className="btn ghost" onClick={() => setDraft(draft.slice(0, -1))}>Undo</button>
           </>}
+          {saveError && <p className="alert" role="alert">{saveError}</p>}
           {tool === 'angle' && <span className="muted small">Click three points; the middle one is the joint. The angle is a 2D picture angle, not a joint measurement.</span>}
         </div>
       )}
